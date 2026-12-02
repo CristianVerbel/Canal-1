@@ -120,10 +120,17 @@
         ${resume ? '<span class="resume"><i style="width:35%"></i></span>' : ""}
       </div>
       <div class="card-body">
-        ${kicker ? `<div class="card-kicker">${esc(kicker)}</div>` : ""}
+        ${kicker ? `<div class="card-kicker"${kickerColor(kicker)}>${esc(kicker)}</div>` : ""}
         <h3 class="card-title">${esc(o.title)}</h3>
         <div class="card-meta">${esc(timeAgo(o.date))}</div>
       </div></button>`;
+  };
+
+  /* Colores secundarios por género (manual de marca): Economía, Deportes, Última hora */
+  const kickerColor = (k) => {
+    const n = norm(k);
+    const c = /econom|mercad|negocio/.test(n) ? "var(--verde-valor)" : /deporte|futbol/.test(n) ? "var(--naranja-accion)" : /ultima hora|exclusiv|urgente/.test(n) ? "var(--rojo-alerta)" : "";
+    return c ? ` data-kc style="--kc:${c}"` : "";
   };
 
   const poster = (s, rank) => `<a class="card poster" href="#/programa/${esc(s.slug)}">
