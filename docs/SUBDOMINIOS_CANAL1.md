@@ -201,7 +201,7 @@ archivo del repo.
   muestran anuncios propios (Protección, Tamix, WhatsApp, Pauta con nosotros).
 - Si se usan otras redes programáticas (Prebid/header bidding), van delante de GAM con esas mismas
   unidades; no hace falta tocar el HTML.
-- `redes.tamix`: perfil real de Canal 1 en Tamix (hoy `https://tamix.app/@canal1`; confirma el alias).
+- `redes.tamix`: perfil real de Canal 1 en Tamix (`https://tamix.app/@canal1col`).
 - `redes.googleNews`: URL de la publicación de Canal 1 en Google News (`news.google.com/publications/…`).
 - Frecuencias: `anuncios.cadaNotas` (historia patrocinada cada N notas en el visor) y
   `anuncios.cadaTarjetas` (cuadrículas). En rieles hay una tarjeta patrocinada en la 3.ª posición.

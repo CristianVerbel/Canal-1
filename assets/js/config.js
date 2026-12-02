@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
     texto: "Compra tu seguro",
   },
   redes: {
-    tamix: "https://tamix.app/@canal1",
+    tamix: "https://tamix.app/@canal1col",
     whatsapp: "https://whatsapp.com/channel/0029VZzeUDc4CrfayhXkDn2X",
     googleNews: "https://news.google.com/search?q=Canal%201%20Noticias&hl=es-419&gl=CO&ceid=CO%3Aes-419",
   },
