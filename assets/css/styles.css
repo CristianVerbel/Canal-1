@@ -629,3 +629,11 @@ button.chip.active { background: var(--amarillo); color: var(--azul-profundo); b
 .story-bars i.ad { background: rgba(255,222,33,.35); }
 .story-bars i.ad.on { background: var(--amarillo); }
 @media (max-width: 640px) { .story-hint { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* ---------- Conversación en Tamix ---------- */
+.s-entamix { margin: 0 0 14px; }
+.s-entamix p { margin: 0 0 8px; color: var(--text); }
+.s-entamix a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(100deg, rgba(85,51,255,.35), rgba(215,43,215,.3) 52%, rgba(255,77,103,.3)); border: 1px solid rgba(255,255,255,.2); font-family: var(--font-head); font-weight: 600; }
+.s-entamix a span { flex: 1; }
+.s-entamix a:hover { border-color: #fff; }
+.s-entamix .tamix-logo { height: 18px; }

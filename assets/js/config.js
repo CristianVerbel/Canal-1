@@ -2,8 +2,8 @@
  *
  * Tamix (acceso + interacciones):
  *  - llave:    llave PÚBLICA de Canal 1 en Tamix (tmx_…).
- *  - canjeUrl: función de servidor que canjea el código por el vale (api/tamix-canje).
- *              El secreto tmxs_… vive SOLO en esa función, nunca aquí.
+ *  - servidor: servidor de Canal 1 ante Tamix (api/tamix-canje): canje del acceso, cifras,
+ *              acciones y comentarios. El secreto tmxs_… vive SOLO allí, nunca aquí.
  */
 window.SITE_CONFIG = {
   dominio: "https://elgranjuego.canal1.com.co",
@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
     api: "https://api.tamix.app",
     app: "https://tamix.app",
     llave: "tmx_690b03ee0f8aa47732e52ce115eab4ea",
-    canjeUrl: "https://xqxh4ufkgk2ufib6dvvm5uhxqm0rxzhs.lambda-url.us-east-1.on.aws/",
+    servidor: "https://xqxh4ufkgk2ufib6dvvm5uhxqm0rxzhs.lambda-url.us-east-1.on.aws",
   },
   seguros: {
     url: "https://proteccion.canal1.com.co",

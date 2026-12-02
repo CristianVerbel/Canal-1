@@ -616,6 +616,8 @@
     try {
       const p = await T.pieza(o);
       el.dataset.post = p.postId;
+      el.dataset.tamixUrl = T.enTamix(p.slug);
+      pintarEnTamix(el);
       $$("[data-n]", el).forEach((n) => { const v = p.cifras?.[n.dataset.n]; n.textContent = v ? String(v) : ""; });
       const tuyo = p.tuyo || {};
       $('[data-act="me-gusta"]', el)?.classList.toggle("on", !!tuyo.meGusta);
@@ -623,6 +625,12 @@
       $('[data-act="guardar"]', el)?.classList.toggle("on", !!tuyo.guardada);
       if (p.cifras?.comentarios) pintarComentarios(el, p.postId);
     } catch { /* sin Tamix no se pintan cifras */ }
+  }
+  function pintarEnTamix(el, aviso) {
+    const url = el.dataset.tamixUrl; if (!url) return;
+    let box = $(".s-entamix", el);
+    if (!box) { box = document.createElement("div"); box.className = "s-entamix"; $("[data-comments]", el)?.before(box); }
+    box.innerHTML = `${aviso ? `<p><b>${esc(aviso)}</b></p>` : ""}<a href="${esc(url)}" target="_blank" rel="noopener">${tamixMark}<span>${aviso ? "Ver tu opinión y seguir la conversación en Tamix" : "Sigue la conversación en Tamix"}</span>${icon.right}</a>`;
   }
   async function pintarComentarios(el, postId) {
     const box = $("[data-comments]", el); if (!box) return;
@@ -638,8 +646,10 @@
     if (act === "opinar") { const f = $("[data-compose]", el); f.hidden = !f.hidden; if (!f.hidden) $("textarea", f).focus(); return; }
     btn.disabled = true;
     try {
-      await T.accion(o, act);
+      const r = await T.accion(o, act);
       btn.classList.toggle("on");
+      if (r.enTamix) { el.dataset.tamixUrl = r.enTamix; pintarEnTamix(el); }
+      const n = $("[data-n]", btn); if (n && typeof r.cifra === "number") n.textContent = r.cifra || "";
       toast({ "me-gusta": "Te gusta en Tamix", recircular: "Recirculada en tu muro de Tamix", guardar: "Guardada en Tamix" }[act] || "Hecho");
     } catch (e) { toast(e.status === 401 ? "Vuelve a entrar con Tamix" : e.message); }
     btn.disabled = false;
@@ -648,8 +658,11 @@
     const el = form.closest(".story-slide"); const o = items.get(el.dataset.id);
     const txt = $("textarea", form).value.trim(); if (!txt) return;
     try {
-      await T.accion(o, "opinar", { comentario: txt });
-      $("textarea", form).value = ""; form.hidden = true; toast("Tu opinión está en Tamix");
+      const r = await T.accion(o, "opinar", { comentario: txt });
+      $("textarea", form).value = ""; form.hidden = true;
+      if (r.enTamix) el.dataset.tamixUrl = r.enTamix;
+      pintarEnTamix(el, "Tu opinión ya está publicada en Tamix.");
+      toast("Publicado. Puedes verlo y seguir la conversación en Tamix");
       if (el.dataset.post) pintarComentarios(el, el.dataset.post);
     } catch (e) { toast(e.message); }
   }

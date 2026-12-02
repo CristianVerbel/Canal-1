@@ -31,7 +31,7 @@
 | Footer | Igual al de canal1.com.co (app, secciones, programas, redes, pauta, documentos legales, TDT) + "Con tecnología de" y el logo de Catalítico, sutil, enlazado a catalitico.biz |
 | Tamix: aliado | **Activo en producción** (2 dic 2026): `@canal1col` (`pub_39b0d85a18994f5195f628`), puertas `acceso` + `incrustado`, vueltas y orígenes de `elgranjuego.canal1.com.co` y `main.d1ak6eo49nx6qu.amplifyapp.com`. Llave pública `tmx_690b03ee0f8aa47732e52ce115eab4ea` |
 | Tamix: función de canje | **Desplegada**: Lambda `canal1-play-tamix-canje` (us-east-1), URL `https://xqxh4ufkgk2ufib6dvvm5uhxqm0rxzhs.lambda-url.us-east-1.on.aws/`. El secreto vive solo en sus variables de entorno |
-| Cliente Tamix | `assets/js/config.js` ya tiene `llave` y `canjeUrl` |
+| Cliente Tamix | `assets/js/config.js` ya tiene `llave` y `servidor`. Cifras, acciones y comentarios pasan por `api/tamix-canje` (rutas `/canje`, `/pieza`, `/accion`, `/comentarios`) porque el API Gateway de Tamix sólo admite por CORS su lista fija `origenesPermitidos` (`social-infra/sst.config.ts`) y no los orígenes de aliados |
 
 ## Datos fijos
 
@@ -183,7 +183,7 @@ archivo del repo.
 
 1. En `assets/js/config.js` pon:
    - `tamix.llave`: la `clavePublica` (`tmx_…`).
-   - `tamix.canjeUrl`: la Function URL del paso 3.
+   - `tamix.servidor`: la Function URL del paso 3 (sin barra final).
 2. Commit en una rama, PR a `main` y merge. El workflow `deploy-amplify.yml` sincroniza el
    contenido y publica; si sus secretos aún no están, publica a mano:
 

@@ -32,7 +32,7 @@ Cada nota cierra con "Síguenos en Tamix", "Síguenos en nuestro canal de WhatsA
 - **Muro**: la primera nota es libre; desde la segunda, leer pide entrar con Tamix. La señal en vivo y los videos de programas también.
 - **Interacciones** en cada nota: me gusta, recircular, guardar, compartir y opinar (comentarios).
 - **Acceso**: `GET {api}/acceso/autorizar` → vuelve a `/tamix/vuelta?codigo=…` → `api/tamix-canje` canjea el código (firmado con el secreto) y devuelve el **vale** del lector.
-- Configuración pública en `assets/js/config.js` (`llave`, `canjeUrl`). El secreto vive solo en la función `api/tamix-canje`.
+- Configuración pública en `assets/js/config.js` (`llave`, `servidor`). El secreto vive solo en la función `api/tamix-canje`.
 
 ## Contenido
 
