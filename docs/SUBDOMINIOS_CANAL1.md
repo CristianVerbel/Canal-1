@@ -29,8 +29,9 @@
 | "Compra tu seguro" | Tarjeta en cada nota del visor + botón en la barra superior → `proteccion.canal1.com.co` (configurable en `assets/js/config.js` → `seguros`) |
 | Reescritura SPA | Regla regex de Amplify: toda ruta sin extensión de archivo → `/index.html` (200). Necesaria para `/nota/<id>` y `/tamix/vuelta` |
 | Footer | Igual al de canal1.com.co (app, secciones, programas, redes, pauta, documentos legales, TDT) + "Con tecnología de" y el logo de Catalítico, sutil, enlazado a catalitico.biz |
-| Cliente Tamix | `assets/js/tamix.js` + `assets/js/config.js` (falta poner `llave` y `canjeUrl`) |
-| Función de canje | Código en `api/tamix-canje/index.mjs` (falta desplegarla) |
+| Tamix: aliado | **Activo en producción** (2 dic 2026): `@canal1col` (`pub_39b0d85a18994f5195f628`), puertas `acceso` + `incrustado`, vueltas y orígenes de `elgranjuego.canal1.com.co` y `main.d1ak6eo49nx6qu.amplifyapp.com`. Llave pública `tmx_690b03ee0f8aa47732e52ce115eab4ea` |
+| Tamix: función de canje | **Desplegada**: Lambda `canal1-play-tamix-canje` (us-east-1), URL `https://xqxh4ufkgk2ufib6dvvm5uhxqm0rxzhs.lambda-url.us-east-1.on.aws/`. El secreto vive solo en sus variables de entorno |
+| Cliente Tamix | `assets/js/config.js` ya tiene `llave` y `canjeUrl` |
 
 ## Datos fijos
 
@@ -120,6 +121,9 @@ La zona `canal1.com.co` **no** está en la cuenta de AWS donde vive Amplify: est
 
    Repite la espera con `--app-id djn770atmtvpy` y comprueba `curl -sI https://proteccion.canal1.com.co`.
 
+> **Pasos 2 y 3 ya están hechos.** Solo se repiten para rotar llaves (`POST /admin/aliados/canal1col/llaves`)
+> o para añadir un dominio nuevo: se manda la lista completa de `vueltas` y `origenes`.
+
 ## Paso 2 · Canal 1 como aliado de Tamix
 
 Con sesión de **administrador de Tamix** (Bearer de un admin). La publicación de Canal 1 en Tamix
@@ -130,7 +134,7 @@ TAMIX=https://api.tamix.app
 H="authorization: Bearer $TAMIX_ADMIN_TOKEN"
 
 # Alta / contrato: puertas, vuelta del acceso y orígenes desde donde llama el sitio
-curl -sS -X PUT "$TAMIX/admin/aliados/canal1" -H "$H" -H 'content-type: application/json' -d '{
+curl -sS -X PUT "$TAMIX/admin/aliados/canal1col" -H "$H" -H 'content-type: application/json' -d '{
   "nombre": "Canal 1",
   "estado": "activo",
   "puertas": ["acceso", "incrustado"],
@@ -140,7 +144,7 @@ curl -sS -X PUT "$TAMIX/admin/aliados/canal1" -H "$H" -H 'content-type: applicat
 # Revisa que vueltasRechazadas y origenesRechazados vengan vacíos. Anota publicationId (pub_…).
 
 # Llaves: clavePublica (tmx_…) va al sitio; secreto (tmxs_…) SOLO a la función de canje.
-curl -sS -X POST "$TAMIX/admin/aliados/canal1/llaves" -H "$H" -H 'content-type: application/json' -d '{"que":"ambas"}'
+curl -sS -X POST "$TAMIX/admin/aliados/canal1col/llaves" -H "$H" -H 'content-type: application/json' -d '{"que":"ambas"}'
 ```
 
 El secreto se muestra una sola vez: guárdalo directo en el paso 3, no lo pegues en archivos, chats
