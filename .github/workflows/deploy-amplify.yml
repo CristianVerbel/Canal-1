@@ -1,10 +1,10 @@
-name: Actualizar contenido y publicar en Amplify
+name: Sincronizar contenido y publicar
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"   # cada hora: trae lo último de canal1.com.co
+    - cron: "17 * * * *"   # cada hora
   workflow_dispatch:
 
 concurrency:
@@ -25,7 +25,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Traer contenido real de canal1.com.co
-        run: python3 scripts/fetch_canal1.py
+      - name: Sincronizar contenido
+        run: python3 scripts/sincronizar_contenido.py
       - name: Publicar en AWS Amplify
+        run: bash scripts/deploy_amplify.sh
+      - name: Publicar Protección Canal 1
+        env:
+          AMPLIFY_APP_ID: djn770atmtvpy
+          SITE_DIR: proteccion
         run: bash scripts/deploy_amplify.sh

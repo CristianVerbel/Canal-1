@@ -1,6 +1,6 @@
-/* Generado por scripts/fetch_canal1.py — no editar a mano. Fuente: canal1.com.co */
+/* Canal 1 Play · contenido · scripts/sincronizar_contenido.py */
 window.CANAL1_DATA = {
- "generatedAt": "2026-12-02T12:22:29+00:00",
+ "generatedAt": "2026-12-02T12:48:09+00:00",
  "source": "https://canal1.com.co",
  "live": {
   "youtubeChannel": "UCFL53cSDsmpEinezLSleHBA",
@@ -17,7 +17,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T21:32:40",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Congreso de la República",
+   "gallery": null
   },
   {
    "id": "1078704",
@@ -29,7 +33,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T10:11:46",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078752",
@@ -41,7 +49,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T18:54:00",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Luz Stella Murgas - ANDI",
+   "gallery": null
   },
   {
    "id": "1078748",
@@ -53,7 +65,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T18:01:18",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Procuraduría",
+   "gallery": null
   },
   {
    "id": "1078756",
@@ -65,7 +81,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T19:49:45",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Fedemunicipios",
+   "gallery": null
   },
   {
    "id": "1078739",
@@ -77,7 +97,11 @@ window.CANAL1_DATA = {
    "section": "Bogotá",
    "date": "2026-12-01T16:58:00",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Concejo de Bogotá - Carlos F. Galán",
+   "gallery": null
   },
   {
    "id": "1078696",
@@ -89,7 +113,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T09:02:13",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Redes sociales",
+   "gallery": null
   },
   {
    "id": "1078728",
@@ -101,7 +129,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T15:02:27",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Foto: Cancillería de Colombia",
+   "gallery": null
   },
   {
    "id": "1078725",
@@ -113,7 +145,11 @@ window.CANAL1_DATA = {
    "section": "Entretenimiento",
    "date": "2026-12-01T13:32:25",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Juan Villada Palacios",
+   "caption": "Wiki",
+   "gallery": null
   },
   {
    "id": "1078700",
@@ -125,7 +161,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T09:32:27",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "@SaVanessCa y captura redes sociales",
+   "gallery": null
   }
  ],
  "latest": [
@@ -139,7 +179,11 @@ window.CANAL1_DATA = {
    "section": "Mundo",
    "date": "2026-12-01T22:46:39",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Warren Buffett - AFP",
+   "gallery": null
   },
   {
    "id": "1078771",
@@ -151,7 +195,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T21:32:40",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Congreso de la República",
+   "gallery": null
   },
   {
    "id": "1078763",
@@ -163,7 +211,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T20:58:27",
    "youtube": null,
-   "dailymotion": "xc1jy42"
+   "dailymotion": "xc1jy42",
+   "tipo": "video",
+   "author": "Anamaria Rodríguez",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078757",
@@ -175,7 +227,11 @@ window.CANAL1_DATA = {
    "section": "Sin Carreta",
    "date": "2026-12-01T20:41:06",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Daniel Cartagena",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078756",
@@ -187,7 +243,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T19:49:45",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Fedemunicipios",
+   "gallery": null
   },
   {
    "id": "1078752",
@@ -199,7 +259,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T18:54:00",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Luz Stella Murgas - ANDI",
+   "gallery": null
   },
   {
    "id": "1078748",
@@ -211,7 +275,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T18:01:18",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Procuraduría",
+   "gallery": null
   },
   {
    "id": "1078740",
@@ -223,7 +291,11 @@ window.CANAL1_DATA = {
    "section": "Mundo",
    "date": "2026-12-01T17:04:15",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "AFP",
+   "gallery": null
   },
   {
    "id": "1078739",
@@ -235,7 +307,11 @@ window.CANAL1_DATA = {
    "section": "Bogotá",
    "date": "2026-12-01T16:58:00",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Concejo de Bogotá - Carlos F. Galán",
+   "gallery": null
   },
   {
    "id": "1078733",
@@ -247,7 +323,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T16:07:46",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Reunión Xi Jinping y Kim Jong Un - AFP",
+   "gallery": null
   }
  ],
  "news": [
@@ -261,7 +341,11 @@ window.CANAL1_DATA = {
    "section": "Sin Carreta",
    "date": "2026-12-01T20:41:06",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Daniel Cartagena",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078740",
@@ -273,7 +357,11 @@ window.CANAL1_DATA = {
    "section": "Mundo",
    "date": "2026-12-01T17:04:15",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "AFP",
+   "gallery": null
   },
   {
    "id": "1078732",
@@ -285,7 +373,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T16:03:45",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Redes sociales",
+   "gallery": null
   },
   {
    "id": "1078721",
@@ -297,7 +389,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T13:19:17",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Getty",
+   "gallery": null
   },
   {
    "id": "1078718",
@@ -309,7 +405,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T12:44:27",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Foto: Congreso de la República",
+   "gallery": null
   },
   {
    "id": "1078715",
@@ -321,7 +421,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T12:13:06",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Redes sociales",
+   "gallery": null
   },
   {
    "id": "1078713",
@@ -333,7 +437,11 @@ window.CANAL1_DATA = {
    "section": "Bogotá",
    "date": "2026-12-01T11:38:08",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Foto: GettyImages",
+   "gallery": null
   }
  ],
  "regiones": [
@@ -347,7 +455,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-23T22:23:08",
    "youtube": "E713Bo1OUDc",
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "video",
+   "author": "Laura Moreno",
+   "caption": "Sitio web: Asamblea Departamental del Meta",
+   "gallery": null
   },
   {
    "id": "1077967",
@@ -359,7 +471,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-23T10:53:10",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Alberto Montoya Puyana - Redes Sociales",
+   "gallery": null
   },
   {
    "id": "1077962",
@@ -371,7 +487,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-23T09:57:47",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Ataque Cúcuta",
+   "gallery": null
   },
   {
    "id": "1077958",
@@ -383,7 +503,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-23T09:10:00",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Ataque con explosivos en Curumaní - Redes Sociales",
+   "gallery": null
   },
   {
    "id": "1076298",
@@ -395,7 +519,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-21T11:23:04",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "Luis Felipe Henao en Personajes",
+   "gallery": null
   },
   {
    "id": "1075378",
@@ -407,7 +535,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-20T16:47:04",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Policía - @ORobayo1983",
+   "gallery": null
   },
   {
    "id": "1075370",
@@ -419,7 +551,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-20T15:56:11",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Dillan Pacheco",
+   "caption": "Foto: Getty",
+   "gallery": null
   },
   {
    "id": "1075367",
@@ -431,7 +567,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-20T15:42:59",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Anamaria Rodríguez",
+   "caption": "DITRA",
+   "gallery": null
   },
   {
    "id": "1070772",
@@ -443,7 +583,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-13T18:21:00",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "nota",
+   "author": "Laura Moreno",
+   "caption": "Getty Images",
+   "gallery": null
   }
  ],
  "personajes": [
@@ -457,7 +601,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-12-01T20:58:27",
    "youtube": null,
-   "dailymotion": "xc1jy42"
+   "dailymotion": "xc1jy42",
+   "tipo": "opinion",
+   "author": "Anamaria Rodríguez",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078685",
@@ -469,7 +617,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-30T21:02:35",
    "youtube": null,
-   "dailymotion": "xc1bx2u"
+   "dailymotion": "xc1bx2u",
+   "tipo": "opinion",
+   "author": "Dillan Pacheco",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078520",
@@ -481,7 +633,11 @@ window.CANAL1_DATA = {
    "section": "Nacional",
    "date": "2026-11-27T21:14:00",
    "youtube": null,
-   "dailymotion": "xc0neb6"
+   "dailymotion": "xc0neb6",
+   "tipo": "opinion",
+   "author": "Dillan Pacheco",
+   "caption": null,
+   "gallery": null
   }
  ],
  "opinion": [
@@ -495,7 +651,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-30T15:03:28",
    "youtube": null,
-   "dailymotion": "xc1am3i"
+   "dailymotion": "xc1am3i",
+   "tipo": "opinion",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078642",
@@ -507,7 +667,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-30T14:48:16",
    "youtube": null,
-   "dailymotion": "xc1ajz6"
+   "dailymotion": "xc1ajz6",
+   "tipo": "opinion",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078638",
@@ -519,7 +683,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-30T13:32:43",
    "youtube": null,
-   "dailymotion": "xc1a7o6"
+   "dailymotion": "xc1a7o6",
+   "tipo": "opinion",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078635",
@@ -531,7 +699,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-30T13:16:32",
    "youtube": null,
-   "dailymotion": "xc1a4cq"
+   "dailymotion": "xc1a4cq",
+   "tipo": "opinion",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   }
  ],
  "especiales": [],
@@ -546,7 +718,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-27T10:24:20",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "aliado",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1066421",
@@ -558,7 +734,11 @@ window.CANAL1_DATA = {
    "section": null,
    "date": "2026-10-08T14:02:05",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "aliado",
+   "author": null,
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1078283",
@@ -570,7 +750,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-25T18:02:10",
    "youtube": null,
-   "dailymotion": "xbzxodq"
+   "dailymotion": "xbzxodq",
+   "tipo": "aliado",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1070027",
@@ -582,7 +766,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-05T20:42:03",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "aliado",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1069731",
@@ -594,7 +782,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-11-03T14:51:23",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "aliado",
+   "author": "Laura Moreno",
+   "caption": null,
+   "gallery": null
   },
   {
    "id": "1068378",
@@ -606,7 +798,11 @@ window.CANAL1_DATA = {
    "section": "Noticias",
    "date": "2026-10-29T11:44:30",
    "youtube": null,
-   "dailymotion": null
+   "dailymotion": null,
+   "tipo": "aliado",
+   "author": "Laura Moreno",
+   "caption": "Facebook: Federación Colombiana del Carbón",
+   "gallery": null
   }
  ],
  "rows": {
@@ -621,7 +817,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-27T16:26:17",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Dillan Pacheco",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078306",
@@ -633,7 +833,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-25T21:33:48",
     "youtube": null,
-    "dailymotion": "xbzyuu6"
+    "dailymotion": "xbzyuu6",
+    "tipo": "exclusiva",
+    "author": "Dillan Pacheco",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078301",
@@ -645,7 +849,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-25T21:08:26",
     "youtube": null,
-    "dailymotion": "xbzyrry"
+    "dailymotion": "xbzyrry",
+    "tipo": "video",
+    "author": "Dillan Pacheco",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078198",
@@ -657,7 +865,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-24T22:01:31",
     "youtube": null,
-    "dailymotion": "xbznnmy"
+    "dailymotion": "xbznnmy",
+    "tipo": "exclusiva",
+    "author": "Dillan Pacheco",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078122",
@@ -669,7 +881,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-24T12:10:42",
     "youtube": "3MFGvH8bZmg",
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "video",
+    "author": "Anamaria Rodríguez",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078056",
@@ -681,7 +897,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-23T21:41:44",
     "youtube": null,
-    "dailymotion": "xbzclb2"
+    "dailymotion": "xbzclb2",
+    "tipo": "video",
+    "author": "César Melo",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078055",
@@ -693,7 +913,11 @@ window.CANAL1_DATA = {
     "section": "Canal 1 Noticias",
     "date": "2026-11-23T21:17:43",
     "youtube": null,
-    "dailymotion": "xbzcgym"
+    "dailymotion": "xbzcgym",
+    "tipo": "exclusiva",
+    "author": "César Melo",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1077946",
@@ -705,7 +929,11 @@ window.CANAL1_DATA = {
     "section": "Nacional",
     "date": "2026-11-22T09:57:15",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Anamaria Rodríguez",
+    "caption": "Redes sociales",
+    "gallery": null
    },
    {
     "id": "1077942",
@@ -717,7 +945,11 @@ window.CANAL1_DATA = {
     "section": "Nacional",
     "date": "2026-11-22T09:12:31",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Anamaria Rodríguez",
+    "caption": "Operación Neptuno contra el ELN",
+    "gallery": null
    }
   ],
   "lo-se-todo-colombia": [
@@ -731,7 +963,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-11-24T16:12:03",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Dillan Pacheco",
+    "caption": "sofiavergara",
+    "gallery": null
    },
    {
     "id": "1070333",
@@ -743,7 +979,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-11-09T16:13:44",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Dillan Pacheco",
+    "caption": "Redes sociales",
+    "gallery": null
    },
    {
     "id": "1068403",
@@ -755,7 +995,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-10-29T15:53:19",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Dillan Pacheco",
+    "caption": "AFP",
+    "gallery": null
    },
    {
     "id": "1067764",
@@ -767,7 +1011,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-10-22T11:52:40",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "Prensa",
+    "gallery": null
    },
    {
     "id": "1067595",
@@ -779,7 +1027,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-10-20T17:01:30",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "Pixels",
+    "gallery": null
    },
    {
     "id": "1066714",
@@ -791,7 +1043,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-10-12T17:20:49",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Dillan Pacheco",
+    "caption": "Redes sociales, Breaking Bad",
+    "gallery": null
    },
    {
     "id": "1066283",
@@ -803,7 +1059,11 @@ window.CANAL1_DATA = {
     "section": "Lo sé todo",
     "date": "2026-10-07T15:12:47",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Dillan Pacheco",
+    "caption": "pierocantautor",
+    "gallery": null
    },
    {
     "id": "1065782",
@@ -815,7 +1075,11 @@ window.CANAL1_DATA = {
     "section": "Trending",
     "date": "2026-10-01T16:50:28",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "bts.bighitofficial - ING",
+    "gallery": null
    },
    {
     "id": "1065638",
@@ -827,7 +1091,11 @@ window.CANAL1_DATA = {
     "section": "Trending",
     "date": "2026-09-30T11:45:33",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "ottosirgo - ING",
+    "gallery": null
    }
   ],
   "sin-carreta": [
@@ -841,7 +1109,11 @@ window.CANAL1_DATA = {
     "section": "Sin Carreta",
     "date": "2026-12-01T20:41:06",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Daniel Cartagena",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078694",
@@ -853,7 +1125,11 @@ window.CANAL1_DATA = {
     "section": "Sin Carreta",
     "date": "2026-11-30T23:56:45",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Daniel Cartagena",
+    "caption": "Celular en WhatsApp | Foto: archivo",
+    "gallery": null
    },
    {
     "id": "1078675",
@@ -865,7 +1141,11 @@ window.CANAL1_DATA = {
     "section": "Sin Carreta",
     "date": "2026-11-30T18:53:05",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Diego Bobadilla",
+    "caption": "Foto: Fundación Aqua",
+    "gallery": null
    },
    {
     "id": "1078602",
@@ -877,7 +1157,11 @@ window.CANAL1_DATA = {
     "section": "Sin Carreta",
     "date": "2026-11-29T20:38:37",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Diego Bobadilla",
+    "caption": null,
+    "gallery": null
    },
    {
     "id": "1078598",
@@ -889,7 +1173,11 @@ window.CANAL1_DATA = {
     "section": "Bogotá",
     "date": "2026-11-29T19:50:21",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Daniel Cartagena",
+    "caption": "Crédito: Secretaría de Seguridad Bogotá",
+    "gallery": null
    },
    {
     "id": "1078595",
@@ -901,7 +1189,11 @@ window.CANAL1_DATA = {
     "section": "Bogotá",
     "date": "2026-11-29T19:03:49",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Daniel Cartagena",
+    "caption": "Archivo",
+    "gallery": null
    }
   ],
   "trending": [
@@ -915,7 +1207,11 @@ window.CANAL1_DATA = {
     "section": "Entretenimiento",
     "date": "2026-11-19T08:00:24",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "blessd - ING",
+    "gallery": null
    },
    {
     "id": "1074997",
@@ -927,7 +1223,11 @@ window.CANAL1_DATA = {
     "section": "Entretenimiento",
     "date": "2026-11-17T09:13:06",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "justlajotta - ING",
+    "gallery": null
    },
    {
     "id": "1074994",
@@ -939,7 +1239,11 @@ window.CANAL1_DATA = {
     "section": "Entretenimiento",
     "date": "2026-11-17T07:45:40",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "wilfridovargasmusic - FB",
+    "gallery": null
    },
    {
     "id": "1070591",
@@ -951,7 +1255,11 @@ window.CANAL1_DATA = {
     "section": "Entretenimiento",
     "date": "2026-11-12T09:50:36",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "latingrammys - ING",
+    "gallery": null
    },
    {
     "id": "1070480",
@@ -963,7 +1271,11 @@ window.CANAL1_DATA = {
     "section": "Entretenimiento",
     "date": "2026-11-11T09:15:42",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "donomar - ING",
+    "gallery": null
    },
    {
     "id": "1070309",
@@ -975,7 +1287,11 @@ window.CANAL1_DATA = {
     "section": "Entretenimiento",
     "date": "2026-11-09T13:03:18",
     "youtube": null,
-    "dailymotion": null
+    "dailymotion": null,
+    "tipo": "nota",
+    "author": "Juan Villada Palacios",
+    "caption": "EFE",
+    "gallery": null
    }
   ]
  },
@@ -1209,22 +1525,22 @@ window.CANAL1_DATA = {
   },
   {
    "name": "Petróleo (Brent)",
-   "value": "US$ 96,4",
+   "value": "US$ 96,27",
    "trend": "up"
   },
   {
    "name": "Petróleo (WTI)",
-   "value": "US$ 87,81",
+   "value": "US$ 87,71",
    "trend": "up"
   },
   {
    "name": "Café (lb.)",
-   "value": "US$ 265,6",
+   "value": "US$ 265,15",
    "trend": "up"
   },
   {
    "name": "Oro (oz.)",
-   "value": "US$ 3.656,20",
+   "value": "US$ 3.659,60",
    "trend": "up"
   },
   {
@@ -1570,7 +1886,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-26T21:35:12",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "entrevista",
+     "author": "Diego Ruiz",
+     "caption": "John Milton Rodríguez. Cortesía: Presidencia",
+     "gallery": null
     },
     {
      "id": "1077946",
@@ -1582,7 +1902,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-11-22T09:57:15",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Redes sociales",
+     "gallery": null
     },
     {
      "id": "1077942",
@@ -1594,7 +1918,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-11-22T09:12:31",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Operación Neptuno contra el ELN",
+     "gallery": null
     },
     {
      "id": "1077507",
@@ -1606,7 +1934,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-11-21T13:56:27",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Foto: Presidencia",
+     "gallery": null
     },
     {
      "id": "1076298",
@@ -1618,7 +1950,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-11-21T11:23:04",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Luis Felipe Henao en Personajes",
+     "gallery": null
     },
     {
      "id": "1076292",
@@ -1630,7 +1966,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-11-21T09:25:06",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Abelardo de la Espriella | Foto: AFP",
+     "gallery": null
     },
     {
      "id": "1075346",
@@ -1642,7 +1982,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-11-20T12:11:17",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "entrevista",
+     "author": "Laura Parra",
+     "caption": "“Denunciamos el título falso hace dos años, nunca pasó nada”: exdecana sobre Verónica Estrada",
+     "gallery": null
     }
    ],
    "chapters": []
@@ -1688,7 +2032,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-12-01T20:41:06",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1078694",
@@ -1700,7 +2048,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-11-30T23:56:45",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Celular en WhatsApp | Foto: archivo",
+     "gallery": null
     },
     {
      "id": "1078675",
@@ -1712,7 +2064,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-11-30T18:53:05",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Diego Bobadilla",
+     "caption": "Foto: Fundación Aqua",
+     "gallery": null
     },
     {
      "id": "1078602",
@@ -1724,7 +2080,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-11-29T20:38:37",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Diego Bobadilla",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1078598",
@@ -1736,7 +2096,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-29T19:50:21",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Crédito: Secretaría de Seguridad Bogotá",
+     "gallery": null
     },
     {
      "id": "1078595",
@@ -1748,7 +2112,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-29T19:03:49",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Archivo",
+     "gallery": null
     },
     {
      "id": "1078591",
@@ -1760,7 +2128,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-29T17:36:20",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Crédito: AFP",
+     "gallery": null
     }
    ],
    "chapters": []
@@ -1806,7 +2178,11 @@ window.CANAL1_DATA = {
      "section": "Lo sé todo",
      "date": "2026-10-20T17:01:30",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Pixels",
+     "gallery": null
     },
     {
      "id": "1065782",
@@ -1818,7 +2194,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-01T16:50:28",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "bts.bighitofficial - ING",
+     "gallery": null
     },
     {
      "id": "1065638",
@@ -1830,7 +2210,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-09-30T11:45:33",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "ottosirgo - ING",
+     "gallery": null
     },
     {
      "id": "1065631",
@@ -1842,7 +2226,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-09-30T11:21:26",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "monsieurperine - ING",
+     "gallery": null
     },
     {
      "id": "1063917",
@@ -1854,7 +2242,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-09-24T16:21:43",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Harvey Weinstein - Reuters",
+     "gallery": null
     },
     {
      "id": "1062956",
@@ -1866,7 +2258,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-09-18T13:01:07",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Lorena Buitrago",
+     "caption": "Foto: GettyImages",
+     "gallery": null
     },
     {
      "id": "1062827",
@@ -1878,7 +2274,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-09-17T09:39:32",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Lorena Buitrago",
+     "caption": "Foto: GettyImages",
+     "gallery": null
     }
    ],
    "chapters": []
@@ -1903,7 +2303,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-12-01T13:32:25",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Wiki",
+     "gallery": null
     },
     {
      "id": "1075219",
@@ -1915,7 +2319,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-19T08:00:24",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "blessd - ING",
+     "gallery": null
     },
     {
      "id": "1074997",
@@ -1927,7 +2335,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-17T09:13:06",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "justlajotta - ING",
+     "gallery": null
     },
     {
      "id": "1074994",
@@ -1939,7 +2351,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-17T07:45:40",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "wilfridovargasmusic - FB",
+     "gallery": null
     },
     {
      "id": "1070591",
@@ -1951,7 +2367,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-12T09:50:36",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "latingrammys - ING",
+     "gallery": null
     },
     {
      "id": "1070480",
@@ -1963,7 +2383,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-11T09:15:42",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "donomar - ING",
+     "gallery": null
     },
     {
      "id": "1070309",
@@ -1975,7 +2399,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-09T13:03:18",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "EFE",
+     "gallery": null
     }
    ],
    "chapters": []
@@ -2036,7 +2464,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-04-27T13:01:08",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Canal 1 Digital",
+     "caption": "Acento",
+     "gallery": null
     }
    ],
    "chapters": []
@@ -2094,7 +2526,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-13T14:06:27",
      "youtube": "prZrHyZl7xM",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "956073",
@@ -2106,7 +2542,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-09T13:19:20",
      "youtube": "5g-imVMyinE",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "955701",
@@ -2118,7 +2558,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-08T14:51:10",
      "youtube": "lU-hpURL7u4",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "955189",
@@ -2130,7 +2574,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-07T14:23:45",
      "youtube": "SAxxjm3UmYc",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "954668",
@@ -2142,7 +2590,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-06T15:19:35",
      "youtube": "CDUA0hwJBt0",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "954242",
@@ -2154,7 +2606,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-06T08:03:55",
      "youtube": "Ime5oMMPHrk",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "953541",
@@ -2166,7 +2622,11 @@ window.CANAL1_DATA = {
      "section": "Tú Tienes la Sazón",
      "date": "2024-02-02T18:59:01",
      "youtube": "-jCWoxEvArc",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Daniela Amaya",
+     "caption": null,
+     "gallery": null
     }
    ],
    "chapters": []
@@ -2191,7 +2651,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2025-02-02T12:53:28",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Alejandro Franco",
+     "caption": "El Dorado | Foto: Getty",
+     "gallery": null
     },
     {
      "id": "1027042",
@@ -2203,7 +2667,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2025-02-01T14:23:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Alejandro Franco",
+     "caption": "Rasputín | Foto: HO / AFP",
+     "gallery": null
     },
     {
      "id": "1022635",
@@ -2215,7 +2683,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2024-12-26T11:48:34",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Alejandro Franco",
+     "caption": "Hombre oliendo a una mujer | Foto: Getty",
+     "gallery": null
     },
     {
      "id": "1021898",
@@ -2227,7 +2699,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2024-12-18T11:27:13",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Alejandro Franco",
+     "caption": "La leyenda de la caja Dybbuk",
+     "gallery": null
     },
     {
      "id": "1000357",
@@ -2239,7 +2715,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2024-08-16T19:01:38",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "David Forero",
+     "caption": "Cortesía: AFP",
+     "gallery": null
     },
     {
      "id": "986998",
@@ -2251,7 +2731,11 @@ window.CANAL1_DATA = {
      "section": "Virales",
      "date": "2024-06-17T17:30:54",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Sergio Bahamón",
+     "caption": "Foto captura de pantalla",
+     "gallery": null
     }
    ],
    "chapters": []
@@ -2281,7 +2765,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-07-16T14:28:28",
      "youtube": null,
-     "dailymotion": "xapr3yq"
+     "dailymotion": "xapr3yq",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1056489",
@@ -2293,7 +2781,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-07-08T16:26:10",
      "youtube": null,
-     "dailymotion": "xan0pu6"
+     "dailymotion": "xan0pu6",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1056484",
@@ -2305,7 +2797,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-07-08T16:15:11",
      "youtube": null,
-     "dailymotion": "xan0pu2"
+     "dailymotion": "xan0pu2",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1056470",
@@ -2317,7 +2813,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-07-08T14:30:50",
      "youtube": null,
-     "dailymotion": "xan0pua"
+     "dailymotion": "xan0pua",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1055039",
@@ -2329,7 +2829,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-06-16T16:53:38",
      "youtube": null,
-     "dailymotion": "xag8gfy"
+     "dailymotion": "xag8gfy",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1054984",
@@ -2341,7 +2845,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-06-16T12:05:35",
      "youtube": null,
-     "dailymotion": "xag730y"
+     "dailymotion": "xag730y",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1054553",
@@ -2353,7 +2861,11 @@ window.CANAL1_DATA = {
      "section": "Hablemos con Peláez",
      "date": "2026-06-09T11:06:24",
      "youtube": null,
-     "dailymotion": "xae6dca"
+     "dailymotion": "xae6dca",
+     "tipo": "video",
+     "author": "Canal 1 Digital",
+     "caption": null,
+     "gallery": null
     }
    ],
    "chapters": []
@@ -2440,7 +2952,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-08T09:25:23",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "César Melo",
+     "caption": "Abelardo de la Espriella",
+     "gallery": null
     },
     {
      "id": "1070186",
@@ -2452,7 +2968,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-07T13:43:47",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "César Melo",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1069678",
@@ -2464,7 +2984,11 @@ window.CANAL1_DATA = {
      "section": "Canal 1 Noticias",
      "date": "2026-11-02T19:42:44",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Celis",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1069670",
@@ -2476,7 +3000,11 @@ window.CANAL1_DATA = {
      "section": "Canal 1 Noticias",
      "date": "2026-11-02T16:03:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Celis",
+     "caption": "FOTO: PRESIDENCIA",
+     "gallery": null
     },
     {
      "id": "1069625",
@@ -2488,7 +3016,11 @@ window.CANAL1_DATA = {
      "section": "Canal 1 Noticias",
      "date": "2026-11-01T19:23:38",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Celis",
+     "caption": "MINCOMERCIO DENUNCIA 148 CONTRATOS DE FONTUR ANTES DE LEY DE GARANTÍAS",
+     "gallery": null
     },
     {
      "id": "1069618",
@@ -2500,7 +3032,11 @@ window.CANAL1_DATA = {
      "section": "Canal 1 Noticias",
      "date": "2026-11-01T18:00:07",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Celis",
+     "caption": "Foto: Instagram",
+     "gallery": null
     },
     {
      "id": "1068252",
@@ -2512,7 +3048,11 @@ window.CANAL1_DATA = {
      "section": "Política",
      "date": "2026-10-27T22:11:31",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1068049",
@@ -2524,7 +3064,11 @@ window.CANAL1_DATA = {
      "section": "Canal 1 Noticias",
      "date": "2026-10-25T22:32:09",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Natalia Giraldo",
+     "caption": "Abelardo de la Espriella | Foto: AFP",
+     "gallery": null
     },
     {
      "id": "1068044",
@@ -2536,7 +3080,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-10-25T20:07:42",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Natalia Giraldo",
+     "caption": "Gustavo Petro | Foto: AFP",
+     "gallery": null
     },
     {
      "id": "1066532",
@@ -2548,7 +3096,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-10-09T15:56:41",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Iván Name y Andrés Calle - Tomado redes sociales @andrescallea",
+     "gallery": null
     },
     {
      "id": "1066514",
@@ -2560,7 +3112,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-10-09T13:22:33",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Parra",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1065851",
@@ -2572,7 +3128,11 @@ window.CANAL1_DATA = {
      "section": "Política",
      "date": "2026-10-02T13:55:12",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1062470",
@@ -2584,7 +3144,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-09-13T19:29:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Christian Castañeda González",
+     "caption": "Foto: X @jrestrp",
+     "gallery": null
     },
     {
      "id": "1061801",
@@ -2596,7 +3160,11 @@ window.CANAL1_DATA = {
      "section": "Política",
      "date": "2026-09-06T17:20:38",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Fb - RoyBarrerasCol",
+     "gallery": null
     },
     {
      "id": "1060535",
@@ -2608,7 +3176,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-08-26T00:05:36",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Diego Ruiz",
+     "caption": "Foto: Congreso de la República",
+     "gallery": null
     },
     {
      "id": "1060065",
@@ -2620,7 +3192,11 @@ window.CANAL1_DATA = {
      "section": "Política",
      "date": "2026-08-21T12:03:44",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "AFP/@hernancadavidma",
+     "gallery": null
     },
     {
      "id": "1058788",
@@ -2632,7 +3208,11 @@ window.CANAL1_DATA = {
      "section": "Política",
      "date": "2026-08-07T14:23:25",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "@petrogustavo",
+     "gallery": null
     }
    ]
   },
@@ -2651,7 +3231,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T21:32:40",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Congreso de la República",
+     "gallery": null
     },
     {
      "id": "1078763",
@@ -2663,7 +3247,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T20:58:27",
      "youtube": null,
-     "dailymotion": "xc1jy42"
+     "dailymotion": "xc1jy42",
+     "tipo": "video",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1078756",
@@ -2675,7 +3263,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T19:49:45",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Fedemunicipios",
+     "gallery": null
     },
     {
      "id": "1078752",
@@ -2687,7 +3279,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T18:54:00",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Luz Stella Murgas - ANDI",
+     "gallery": null
     },
     {
      "id": "1078748",
@@ -2699,7 +3295,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T18:01:18",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Procuraduría",
+     "gallery": null
     },
     {
      "id": "1078733",
@@ -2711,7 +3311,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T16:07:46",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Reunión Xi Jinping y Kim Jong Un - AFP",
+     "gallery": null
     },
     {
      "id": "1078732",
@@ -2723,7 +3327,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T16:03:45",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Redes sociales",
+     "gallery": null
     },
     {
      "id": "1078730",
@@ -2735,7 +3343,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T15:33:19",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "créditos de Bancolombia para proveedores agropecuarios",
+     "gallery": null
     },
     {
      "id": "1078728",
@@ -2747,7 +3359,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T15:02:27",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: Cancillería de Colombia",
+     "gallery": null
     },
     {
      "id": "1078721",
@@ -2759,7 +3375,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T13:19:17",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Getty",
+     "gallery": null
     },
     {
      "id": "1078718",
@@ -2771,7 +3391,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T12:44:27",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: Congreso de la República",
+     "gallery": null
     },
     {
      "id": "1078715",
@@ -2783,7 +3407,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T12:13:06",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Redes sociales",
+     "gallery": null
     },
     {
      "id": "1078708",
@@ -2795,7 +3423,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T10:58:09",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "@JoseA_Ocampo - redes sociales",
+     "gallery": null
     },
     {
      "id": "1078704",
@@ -2807,7 +3439,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T10:11:46",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1078700",
@@ -2819,7 +3455,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T09:32:27",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "@SaVanessCa y captura redes sociales",
+     "gallery": null
     },
     {
      "id": "1078696",
@@ -2831,7 +3471,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-12-01T09:02:13",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Redes sociales",
+     "gallery": null
     },
     {
      "id": "1078690",
@@ -2843,7 +3487,11 @@ window.CANAL1_DATA = {
      "section": "Nacional",
      "date": "2026-11-30T22:16:16",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: Getty Images",
+     "gallery": null
     }
    ]
   },
@@ -2862,7 +3510,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-25T09:14:26",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "María Lorena Gutiérrez - Redes Sociales Grupoaval",
+     "gallery": null
     },
     {
      "id": "1078160",
@@ -2874,7 +3526,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-24T17:40:37",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Precio del dólar - Getty Images",
+     "gallery": null
     },
     {
      "id": "1078149",
@@ -2886,7 +3542,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-24T16:33:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Salario Mínimo - Getty Images",
+     "gallery": null
     },
     {
      "id": "1075118",
@@ -2898,7 +3558,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-18T10:50:49",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Crecimiento de la economía - Getty Images",
+     "gallery": null
     },
     {
      "id": "1070106",
@@ -2910,7 +3574,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-06T16:36:13",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Getty Images",
+     "gallery": null
     },
     {
      "id": "1069985",
@@ -2922,7 +3590,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-05T16:48:25",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Dólar hoy en Colombia",
+     "gallery": null
     },
     {
      "id": "1069884",
@@ -2934,7 +3606,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-04T17:27:58",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Dólar Getty Images",
+     "gallery": null
     },
     {
      "id": "1069730",
@@ -2946,7 +3622,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-11-03T15:28:46",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1068866",
@@ -2958,7 +3638,11 @@ window.CANAL1_DATA = {
      "section": "Canal 1 Noticias",
      "date": "2026-10-31T15:01:24",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Celis",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1068528",
@@ -2970,7 +3654,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-10-30T16:53:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1066914",
@@ -2982,7 +3670,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-10-13T19:32:26",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Dólar - Getty Images",
+     "gallery": null
     },
     {
      "id": "1065376",
@@ -2994,7 +3686,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-09-27T15:41:51",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Freddy Gómez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1064803",
@@ -3006,7 +3702,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-09-26T18:45:31",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Freddy Gómez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1061187",
@@ -3018,7 +3718,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-09-01T08:50:18",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "Getty Images",
+     "gallery": null
     },
     {
      "id": "1058250",
@@ -3030,7 +3734,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-07-31T14:07:01",
      "youtube": "6wxvg3w18wM",
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "video",
+     "author": "Carlos Valencia",
+     "caption": "Foto: Banco de la República",
+     "gallery": null
     },
     {
      "id": "1058121",
@@ -3042,7 +3750,11 @@ window.CANAL1_DATA = {
      "section": "Economía",
      "date": "2026-07-30T13:12:24",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Carlos Valencia",
+     "caption": "Foto: Unicentro",
+     "gallery": null
     },
     {
      "id": "1056575",
@@ -3054,7 +3766,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-07-09T12:47:43",
      "youtube": null,
-     "dailymotion": "xanluyy"
+     "dailymotion": "xanluyy",
+     "tipo": "video",
+     "author": "Carlos Valencia",
+     "caption": null,
+     "gallery": null
     }
    ]
   },
@@ -3073,7 +3789,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-12-01T16:58:00",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Concejo de Bogotá - Carlos F. Galán",
+     "gallery": null
     },
     {
      "id": "1078713",
@@ -3085,7 +3805,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-12-01T11:38:08",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: GettyImages",
+     "gallery": null
     },
     {
      "id": "1078677",
@@ -3097,7 +3821,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-30T19:17:52",
      "youtube": null,
-     "dailymotion": "xc1bium"
+     "dailymotion": "xc1bium",
+     "tipo": "video",
+     "author": "Dillan Pacheco",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1078598",
@@ -3109,7 +3837,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-29T19:50:21",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Crédito: Secretaría de Seguridad Bogotá",
+     "gallery": null
     },
     {
      "id": "1078595",
@@ -3121,7 +3853,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-29T19:03:49",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Archivo",
+     "gallery": null
     },
     {
      "id": "1078553",
@@ -3133,7 +3869,11 @@ window.CANAL1_DATA = {
      "section": "Sin Carreta",
      "date": "2026-11-28T18:40:03",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Foto: Alcaldía de Bogotá",
+     "gallery": null
     },
     {
      "id": "1078495",
@@ -3145,7 +3885,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-27T17:37:50",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "@SeguridadBOG",
+     "gallery": null
     },
     {
      "id": "1078260",
@@ -3157,7 +3901,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-25T16:10:53",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Redes sociales - La FM",
+     "gallery": null
     },
     {
      "id": "1078035",
@@ -3169,7 +3917,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-23T16:42:14",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Getty Images",
+     "gallery": null
     },
     {
      "id": "1077984",
@@ -3181,7 +3933,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-23T12:37:54",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Alcaldía de Bogotá",
+     "gallery": null
     },
     {
      "id": "1077952",
@@ -3193,7 +3949,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-22T12:00:33",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Esterilizaciones gratuitas en Bogotá - Getty Images",
+     "gallery": null
     },
     {
      "id": "1075407",
@@ -3205,7 +3965,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-20T19:17:57",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Redes sociales",
+     "gallery": null
     },
     {
      "id": "1075330",
@@ -3217,7 +3981,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-20T10:08:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Foto: Archivo",
+     "gallery": null
     },
     {
      "id": "1075242",
@@ -3229,7 +3997,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-19T12:08:51",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Marchas en Bogotá -AFP",
+     "gallery": null
     },
     {
      "id": "1075228",
@@ -3241,7 +4013,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-19T10:08:17",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Alcalde de Bogotá - AFP",
+     "gallery": null
     },
     {
      "id": "1075204",
@@ -3253,7 +4029,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-18T21:16:38",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: AFP",
+     "gallery": null
     },
     {
      "id": "1075052",
@@ -3265,7 +4045,11 @@ window.CANAL1_DATA = {
      "section": "Bogotá",
      "date": "2026-11-17T16:39:16",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Incendio en El Gran San - Alcaldía de Bogotá",
+     "gallery": null
     }
    ]
   },
@@ -3284,7 +4068,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-12-01T22:46:39",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Warren Buffett - AFP",
+     "gallery": null
     },
     {
      "id": "1078740",
@@ -3296,7 +4084,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-12-01T17:04:15",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1078629",
@@ -3308,7 +4100,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-30T12:45:45",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1078615",
@@ -3320,7 +4116,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-30T09:55:48",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Pedro Sánchez - AFP",
+     "gallery": null
     },
     {
      "id": "1078605",
@@ -3332,7 +4132,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-30T09:08:01",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Alberto Núñez Feijóo - AFP",
+     "gallery": null
     },
     {
      "id": "1078591",
@@ -3344,7 +4148,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-29T17:36:20",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Daniel Cartagena",
+     "caption": "Crédito: AFP",
+     "gallery": null
     },
     {
      "id": "1078572",
@@ -3356,7 +4164,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-29T11:56:52",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1078562",
@@ -3368,7 +4180,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-29T09:27:04",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1078238",
@@ -3380,7 +4196,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-25T13:08:29",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Alias el Coleta",
+     "gallery": null
     },
     {
      "id": "1075373",
@@ -3392,7 +4212,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-20T16:22:45",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "GETTY",
+     "gallery": null
     },
     {
      "id": "1075235",
@@ -3404,7 +4228,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-19T10:46:02",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Reunión Trump - Xi Jinping y Putin - AFP",
+     "gallery": null
     },
     {
      "id": "1075205",
@@ -3416,7 +4244,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-18T20:57:38",
      "youtube": null,
-     "dailymotion": "xbxxeua"
+     "dailymotion": "xbxxeua",
+     "tipo": "video",
+     "author": "Dillan Pacheco",
+     "caption": "@ComceColombia",
+     "gallery": null
     },
     {
      "id": "1075176",
@@ -3428,7 +4260,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-18T17:36:01",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "ICE - AFP",
+     "gallery": null
     },
     {
      "id": "1075159",
@@ -3440,7 +4276,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-18T16:00:59",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: AFP",
+     "gallery": null
     },
     {
      "id": "1075125",
@@ -3452,7 +4292,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-18T11:31:24",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Reunión Trump - Putin - Xi Jinping - AFP",
+     "gallery": null
     },
     {
      "id": "1075035",
@@ -3464,7 +4308,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-17T15:29:23",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "Foto: archivo",
+     "gallery": null
     },
     {
      "id": "1075031",
@@ -3476,7 +4324,11 @@ window.CANAL1_DATA = {
      "section": "Mundo",
      "date": "2026-11-17T13:14:35",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "NSA - AFP",
+     "gallery": null
     }
    ]
   },
@@ -3495,7 +4347,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-27T10:35:09",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "Selección Colombia - @FCFSeleccionCol",
+     "gallery": null
     },
     {
      "id": "1075399",
@@ -3507,7 +4363,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-20T18:46:57",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "Getty Images",
+     "gallery": null
     },
     {
      "id": "1075091",
@@ -3519,7 +4379,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-17T20:15:39",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "exclusiva",
+     "author": "Laura Moreno",
+     "caption": "Facebook: Atlético Nacional",
+     "gallery": null
     },
     {
      "id": "1075063",
@@ -3531,7 +4395,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-17T17:14:16",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "Getty Images",
+     "gallery": null
     },
     {
      "id": "1070628",
@@ -3543,7 +4411,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-11-12T16:20:39",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "América De Cali -AFP",
+     "gallery": null
     },
     {
      "id": "1070568",
@@ -3555,7 +4427,11 @@ window.CANAL1_DATA = {
      "section": "Noticias",
      "date": "2026-11-11T20:17:14",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Laura Moreno",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1069936",
@@ -3567,7 +4443,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-11-05T11:01:37",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Cristiano Ronaldo - AFP",
+     "gallery": null
     },
     {
      "id": "1069795",
@@ -3579,7 +4459,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-11-03T22:06:17",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1069703",
@@ -3591,7 +4475,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-11-03T09:54:16",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Jesús de Miguel - AFP",
+     "gallery": null
     },
     {
      "id": "1068112",
@@ -3603,7 +4491,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-26T17:55:37",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1068040",
@@ -3615,7 +4507,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-25T17:29:43",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Natalia Giraldo",
+     "caption": "Foto: Ministerio del Deporte",
+     "gallery": null
     },
     {
      "id": "1068001",
@@ -3627,7 +4523,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-24T21:35:08",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Natalia Giraldo",
+     "caption": "Foto:Santa Fe Femenino",
+     "gallery": null
     },
     {
      "id": "1067959",
@@ -3639,7 +4539,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-23T21:38:45",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "entrevista",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1067932",
@@ -3651,7 +4555,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-23T19:13:53",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": null,
+     "gallery": null
     },
     {
      "id": "1067917",
@@ -3663,7 +4571,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-23T16:58:14",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Dillan Pacheco",
+     "caption": "AFP",
+     "gallery": null
     },
     {
      "id": "1067702",
@@ -3675,7 +4587,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-21T17:02:27",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Luis Díaz - AFP",
+     "gallery": null
     },
     {
      "id": "1067639",
@@ -3687,7 +4603,11 @@ window.CANAL1_DATA = {
      "section": "Deportes",
      "date": "2026-10-20T22:14:39",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Anamaria Rodríguez",
+     "caption": "Redes sociales Unión Panamericana de Gimnasia",
+     "gallery": null
     }
    ]
   },
@@ -3706,7 +4626,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-12-01T13:32:25",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Wiki",
+     "gallery": null
     },
     {
      "id": "1075219",
@@ -3718,7 +4642,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-19T08:00:24",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "blessd - ING",
+     "gallery": null
     },
     {
      "id": "1074997",
@@ -3730,7 +4658,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-17T09:13:06",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "justlajotta - ING",
+     "gallery": null
     },
     {
      "id": "1074994",
@@ -3742,7 +4674,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-17T07:45:40",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "wilfridovargasmusic - FB",
+     "gallery": null
     },
     {
      "id": "1070591",
@@ -3754,7 +4690,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-12T09:50:36",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "latingrammys - ING",
+     "gallery": null
     },
     {
      "id": "1070480",
@@ -3766,7 +4706,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-11T09:15:42",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "donomar - ING",
+     "gallery": null
     },
     {
      "id": "1070309",
@@ -3778,7 +4722,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-09T13:03:18",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "EFE",
+     "gallery": null
     },
     {
      "id": "1070304",
@@ -3790,7 +4738,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-11-09T12:39:21",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "lafueteravallenata - ING",
+     "gallery": null
     },
     {
      "id": "1069719",
@@ -3802,7 +4754,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-11-03T12:23:16",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "dualipa - ING",
+     "gallery": null
     },
     {
      "id": "1068469",
@@ -3814,7 +4770,11 @@ window.CANAL1_DATA = {
      "section": "Entretenimiento",
      "date": "2026-10-30T07:24:09",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Wobi.wbf - ING",
+     "gallery": null
     },
     {
      "id": "1067891",
@@ -3826,7 +4786,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-23T13:56:59",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Telemundo",
+     "gallery": null
     },
     {
      "id": "1067800",
@@ -3838,7 +4802,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-22T16:21:54",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Canal 1",
+     "gallery": null
     },
     {
      "id": "1067771",
@@ -3850,7 +4818,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-22T12:17:18",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "alexvisbal.com",
+     "gallery": null
     },
     {
      "id": "1067764",
@@ -3862,7 +4834,11 @@ window.CANAL1_DATA = {
      "section": "Lo sé todo",
      "date": "2026-10-22T11:52:40",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Prensa",
+     "gallery": null
     },
     {
      "id": "1067602",
@@ -3874,7 +4850,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-20T17:27:06",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "Pixels",
+     "gallery": null
     },
     {
      "id": "1067413",
@@ -3886,7 +4866,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-19T13:41:54",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "varedg - ING",
+     "gallery": null
     },
     {
      "id": "1067402",
@@ -3898,7 +4882,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-19T13:24:37",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Juan Villada Palacios",
+     "caption": "@VictoriasSecret - YT",
+     "gallery": null
     },
     {
      "id": "1067375",
@@ -3910,7 +4898,11 @@ window.CANAL1_DATA = {
      "section": "Trending",
      "date": "2026-10-19T09:33:27",
      "youtube": null,
-     "dailymotion": null
+     "dailymotion": null,
+     "tipo": "nota",
+     "author": "Angélica Chaparro",
+     "caption": "Canal 1",
+     "gallery": null
     }
    ]
   }

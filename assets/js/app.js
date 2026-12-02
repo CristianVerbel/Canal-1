@@ -161,7 +161,13 @@
         <button class="rail-btn next" aria-label="Siguiente" data-rail="1">${icon.right}</button>
       </div></section>`;
   };
-  const cards = (arr, opts) => (arr || []).map((o) => card(o, opts)).join("");
+  /* Rieles: una tarjeta patrocinada en la 3.ª posición. Cuadrículas: una cada N tarjetas. */
+  const conAnuncios = (htmls, extra, repetir = false) => {
+    const N = window.Ads?.cadaTarjetas || 5;
+    if (!window.Ads || htmls.length < 4) return htmls.join("");
+    return htmls.map((h, i) => ((repetir ? (i + 1) % N === 2 : i === 1) ? h + Ads.hueco("feed", extra) : h)).join("");
+  };
+  const cards = (arr, opts = {}) => opts.sinAnuncios ? (arr || []).map((o) => card(o, opts)).join("") : conAnuncios((arr || []).map((o) => card(o, opts)), { seccion: opts.seccion });
 
   const marketsBar = () => D.markets?.length
     ? `<div class="markets" aria-label="Indicadores económicos">${D.markets.map((m) => `<span class="${esc(m.trend)}">${esc(m.name)}<b>${esc(m.value)}</b></span>`).join("")}</div>` : "";
@@ -241,10 +247,11 @@
             <div class="progress" style="max-width:420px"><i id="liveProg" style="width:${cur ? slotProgress(cur) : 0}%"></i></div>
             <div class="actions">
               ${cur?.show ? `<a class="btn btn-ghost" href="#/programa/${esc(cur.show.slug)}">${icon.info}Ficha del programa</a>` : ""}
-              <a class="btn btn-ghost" href="${esc(D.live.page)}" target="_blank" rel="noopener">${icon.ext}Señal en canal1.com.co</a>
+              <a class="btn btn-ghost" href="${esc(D.live.page)}" target="_blank" rel="noopener">${icon.ext}Señal en vivo de Canal 1</a>
             </div>
           </div>
         </div>
+        ${window.Ads ? Ads.hueco("vivo", { seccion: "en-vivo" }) : ""}
         <aside class="epg" aria-label="Guía de hoy">
           <h2>Hoy en Canal 1 <a class="more small muted" href="#/programacion">Ver parrilla ›</a></h2>
           <ol>${schedule.map((s) => `<li class="${slotState(s)}"${slotState(s) === "now" ? ' aria-current="true"' : ""}><time>${esc(fmtMin(s.start))}</time><div><strong>${esc(s.name)}</strong><span>${esc(s.category || "")}${s.cc ? " · CC" : ""}</span></div></li>`).join("")}</ol>
@@ -293,8 +300,8 @@
         </div>
       </section>
       ${content.length
-        ? `<div class="section-head" style="margin-top:10px"><h2>Episodios y notas</h2><a class="more" href="${esc(s.url)}" target="_blank" rel="noopener">En canal1.com.co ›</a></div><div class="grid">${cards(content, { showSection: false })}</div>`
-        : `<div class="empty"><p>Este programa aún no tiene contenido publicado aquí.</p><a class="btn btn-ghost" href="${esc(s.url)}" target="_blank" rel="noopener">${icon.ext}Ver en canal1.com.co</a></div>`}
+        ? `<div class="section-head" style="margin-top:10px"><h2>Episodios y notas</h2><a class="more" href="${esc(s.url)}" target="_blank" rel="noopener">Ver todo ›</a></div><div class="grid">${cards(content, { showSection: false })}</div>`
+        : `<div class="empty"><p>Este programa aún no tiene contenido publicado aquí.</p><a class="btn btn-ghost" href="${esc(s.url)}" target="_blank" rel="noopener">${icon.ext}Ver el programa</a></div>`}
       ${row("Más como este", others.map((x) => poster(x)).join(""), { cls: "posters" })}
     </div>`;
   };
@@ -307,7 +314,7 @@
     setTimeout(() => { if (pre) $(`.filters [data-filter="${CSS.escape(pre)}"]`)?.click(); });
     const [first, ...rest] = all;
     return `<div class="page">
-      <div class="page-head"><h1>Noticias</h1><p>Lo último de Canal 1 Noticias. Abre cualquier nota para ver el resumen y leerla completa en canal1.com.co.</p></div>
+      <div class="page-head"><h1>Noticias</h1><p>Lo último de Canal 1 Noticias, por secciones. Desliza entre notas y baja para leer.</p></div>
       <div class="lead">
         <div class="main">${first ? card(first).replace("</h3>", `</h3><p class="teaser">${esc(first.teaser)}</p>`) : ""}</div>
         <div class="side">${rest.slice(0, 4).map((p) => card(p)).join("")}</div>
@@ -316,7 +323,7 @@
         <button class="chip active" data-filter="">Todas</button>
         ${secs.map((c) => `<button class="chip" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
-      <div class="grid" id="filterGrid">${rest.slice(4).map((p) => `<div data-cat="${esc(p.section || "")}">${card(p)}</div>`).join("")}</div>
+      <div class="grid" id="filterGrid">${conAnuncios(rest.slice(4).map((p) => `<div data-cat="${esc(p.section || "")}">${card(p)}</div>`), {}, true)}</div>
     </div>`;
   };
 
@@ -359,7 +366,7 @@
 
   /* ---------- Router ---------- */
   let heroTimer = null;
-  function route() {
+  function route(keepScroll) {
     clearInterval(heroTimer);
     const [, name = "inicio", arg] = (location.hash.replace(/^#\/?/, "/") || "/").split("/");
     const view = views[name || "inicio"];
@@ -367,12 +374,13 @@
     $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === (name || "inicio")));
     $$("[data-follow]", main).forEach(updateFollowBtn);
     $$(".rail", main).forEach(updateRailBtns);
+    window.Ads?.montar(main);
     if (!view || name === "inicio" || !name) { renderOnAir(); initHero(); }
     if (name === "directo") initLive();
     if (name === "programacion") $("#slotNow")?.scrollIntoView({ block: "center" });
     const titles = { directo: "En directo", programas: "Programas", noticias: "Noticias", videos: "Videos", programacion: "Programación", "mi-lista": "Mi lista", programa: showsBySlug[arg]?.name };
     document.title = titles[name] ? `${titles[name]} · Canal 1 Play` : "Canal 1 Play";
-    window.scrollTo(0, 0);
+    if (!keepScroll) window.scrollTo(0, 0);
     onScroll();
   }
 
@@ -424,50 +432,293 @@
     const now = $(".epg li.now"), list = $(".epg ol");
     if (now && list) list.scrollTop = now.offsetTop - list.offsetTop - 60;
     $("#livePoster")?.addEventListener("click", () => {
+      if (!vivoLibre()) return pedirTamix("vivo");
       $("#livePlayer").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(D.live.youtubeChannel)}&autoplay=1" title="Señal en vivo de Canal 1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     });
   }
 
-  /* ---------- Modal (reproductor / resumen) ---------- */
+  /* ---------- Muro de Tamix ---------- */
+  const CFG = window.SITE_CONFIG || { muro: {}, tamix: {} };
+  const T = window.Tamix;
+  const conAcceso = () => !!T?.conectado();
+  const notaLibre = (id) => {
+    if (conAcceso()) return true;
+    const libre = store.get("libre", null);
+    if (!libre) { store.set("libre", id); return true; }
+    return libre === id;
+  };
+  const videoLibre = () => !CFG.muro.videosConCuenta || conAcceso();
+  const vivoLibre = () => !CFG.muro.envivoConCuenta || conAcceso();
+  const tamixMark = '<img class="tamix-logo" src="assets/img/tamix-blanco.svg" alt="Tamix" width="72" height="20">';
+
   const modal = $("#modal"), modalBody = $("#modalBody");
   let lastFocus = null;
-  function openItem(id) {
-    const o = items.get(id);
-    if (!o) return;
-    pushHistory(id);
+  function openModal(html) {
     lastFocus = document.activeElement;
-    const show = o.section && findShowByName(o.section);
-    const related = (show ? [...show.chapters, ...show.latest] : o.youtube ? D.videos : D.latest).filter((x) => x.id !== id).slice(0, 10);
-    const media = o.youtube
-      ? `<div class="modal-media"><iframe src="https://www.youtube-nocookie.com/embed/${esc(o.youtube)}?autoplay=1&rel=0" title="${esc(o.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-      : o.dailymotion
-        ? `<div class="modal-media"><iframe src="https://geo.dailymotion.com/player.html?video=${esc(o.dailymotion)}" title="${esc(o.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`
-        : `<div class="modal-media fade">${imgTag(o.image, "")}</div>`;
-    modalBody.innerHTML = `${media}
-      <div class="modal-text">
-        ${o.section ? `<span class="eyebrow">${esc(o.section)}</span>` : ""}
-        <h2 id="modalTitle">${esc(o.title)}</h2>
-        ${o.teaser ? `<p>${esc(o.teaser)}</p>` : ""}
-        <div class="actions">
-          ${o.url ? `<a class="btn btn-accent" href="${esc(o.url)}" target="_blank" rel="noopener">${icon.ext}${o.youtube ? "Ver en canal1.com.co" : "Leer nota completa"}</a>` : ""}
-          ${show ? `<a class="btn btn-ghost" href="#/programa/${esc(show.slug)}" data-close>${icon.info}${esc(show.name)}</a>` : ""}
-          ${o.url ? `<button class="btn btn-ghost" data-share="${esc(o.url)}" data-title="${esc(o.title)}">${icon.share}<span>Compartir</span></button>` : ""}
-        </div>
-        <div class="source">${esc(timeAgo(o.date))} · Fuente: Canal 1</div>
-      </div>
-      ${related.length ? `<div class="related">${row("Te puede interesar", cards(related, { showSection: false }))}</div>` : ""}`;
+    modalBody.innerHTML = html;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    $$(".rail", modal).forEach(updateRailBtns);
     $(".modal-close", modal).focus();
   }
   function closeModal() {
     if (modal.hidden) return;
     modal.hidden = true;
     modalBody.innerHTML = "";
-    document.body.style.overflow = "";
+    if (story.hidden) document.body.style.overflow = "";
     lastFocus?.focus?.();
   }
+  const MOTIVOS = {
+    leer: ["Sigue leyendo con Tamix", "Tu primera nota es libre. Para seguir leyendo Canal 1 entra con tu cuenta de Tamix."],
+    vivo: ["La señal en vivo, con Tamix", "Entra con Tamix para ver Canal 1 en directo."],
+    video: ["Los videos de programas, con Tamix", "Entra con Tamix para ver las emisiones y los programas completos."],
+    accion: ["Participa con Tamix", "Para comentar, recircular, guardar o dar me gusta, entra con Tamix."],
+  };
+  function gateHTML(motivo, compact = false) {
+    const [titulo, texto] = MOTIVOS[motivo] || MOTIVOS.leer;
+    return `<div class="gate${compact ? " compact" : ""}">
+      ${tamixMark}
+      <h3>${esc(titulo)}</h3>
+      <p>${esc(texto)}</p>
+      <ul><li>Todas las notas de Canal 1</li><li>Señal en vivo y videos de programas</li><li>Comenta, recircula, guarda y da me gusta</li></ul>
+      <button class="btn btn-accent" data-tamix-entrar>Entrar con Tamix</button>
+      <small>¿Sin cuenta? Se crea al entrar, solo con tu correo y sin contraseña.</small>
+    </div>`;
+  }
+  function pedirTamix(motivo) { openModal(`<div class="modal-text">${gateHTML(motivo)}</div>`); }
+  function entrarConTamix() {
+    if (T?.configurado()) return T.entrar(location.href);
+    toast("No pudimos abrir Tamix. Inténtalo de nuevo en un momento.");
+  }
+  function renderCuenta() {
+    const el = $("#cuenta"); if (!el) return;
+    const s = T?.sesion();
+    el.innerHTML = s
+      ? `<button class="avatar" data-cuenta title="${esc(s.lector?.nombre || s.lector?.alias || "Tu cuenta")}">${s.lector?.retratoUrl ? `<img src="${esc(s.lector.retratoUrl)}" alt="">` : esc((s.lector?.nombre || s.lector?.alias || "T").slice(0, 1).toUpperCase())}</button>`
+      : `<button class="btn-tamix" data-tamix-entrar>Entrar <span>con Tamix</span></button>`;
+  }
+
+  /* ---------- Visor de notas tipo historias ---------- */
+  const story = $("#story"), track = $("#storyTrack"), bars = $("#storyBars"), counter = $("#storyCount");
+  let sList = [], sIdx = 0, sReturn = "/", sScrollT;
+  const TIPOS = {
+    nota: { label: "Nota", cls: "" },
+    video: { label: "Video", cls: "t-video" },
+    opinion: { label: "Opinión", cls: "t-opinion" },
+    exclusiva: { label: "Exclusiva", cls: "t-alerta" },
+    "en-desarrollo": { label: "En desarrollo", cls: "t-alerta" },
+    entrevista: { label: "Entrevista", cls: "t-entrevista" },
+    galeria: { label: "Galería", cls: "t-video" },
+    especial: { label: "Especial", cls: "t-especial" },
+    aliado: { label: "Contenido de aliados", cls: "t-aliado" },
+  };
+  const tipoDe = (o) => o.tipo || (o.youtube ? "video" : "nota");
+  const fecha = (iso) => {
+    if (!iso) return "";
+    const t = new Date(/Z|[+-]\d\d:?\d\d$/.test(iso) ? iso : iso + "-05:00");
+    return t.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+  };
+  const notaUrl = (o) => location.origin + "/nota/" + encodeURIComponent(o.id);
+  const seguroUrl = (medio, id) => {
+    const u = new URL((CFG.seguros || {}).url || "https://proteccion.canal1.com.co");
+    u.searchParams.set("utm_source", "canal1play"); u.searchParams.set("utm_medium", medio); u.searchParams.set("utm_campaign", "compra-tu-seguro");
+    if (id) u.searchParams.set("nota", id);
+    return u.toString();
+  };
+  const R = CFG.redes || {};
+  const siguenos = () => `<div class="s-follow">
+      <a class="fol fol-tamix" href="${esc(R.tamix || CFG.tamix.app)}" target="_blank" rel="noopener"><img src="assets/img/tamix-icono.svg" alt="" width="30" height="30">Síguenos en Tamix</a>
+      <a class="fol fol-wa" href="${esc(R.whatsapp)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2.6 2.4 4.8 5 5.2l1.2-1.3 1.8.8-.4 1.8"/></svg>Síguenos en nuestro canal de WhatsApp</a>
+      <a class="fol fol-gn" href="${esc(R.googleNews)}" target="_blank" rel="noopener"><span class="gn" aria-hidden="true"><i></i><i></i><b>G</b></span>Síguenos en Google News</a>
+    </div>`;
+  const seguroCard = (o) => `<a class="s-seguro" href="${esc(seguroUrl("nota", o.id))}" target="_blank" rel="noopener">
+      <span class="s-seguro-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <span><b>${esc((CFG.seguros || {}).texto || "Compra tu seguro")}</b><small>Protección Canal 1 · seguros y asistencias para ti y tu familia</small></span>${icon.right}</a>`;
+
+  function slideShell(o, i) {
+    return `<article class="story-slide" data-i="${i}" data-id="${esc(o.id)}" aria-roledescription="nota" aria-label="${i + 1} de ${sList.length}: ${esc(o.title)}"><div class="story-scroll" tabindex="-1"></div></article>`;
+  }
+  function slideHTML(o, i, active) {
+    const tipo = tipoDe(o), meta = TIPOS[tipo] || TIPOS.nota;
+    const libre = o.youtube ? videoLibre() : notaLibre(o.id);
+    const show = o.section && findShowByName(o.section);
+    const nextId = sList.slice(i + 1).find((x) => !esAd(x));
+    const next = nextId && items.get(nextId);
+    let media;
+    if (o.youtube) {
+      media = libre && active
+        ? `<div class="s-media video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(o.youtube)}?autoplay=1&rel=0" title="${esc(o.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+        : `<div class="s-media video">${imgTag(o.image, "")}${libre ? `<span class="s-play">${icon.play}</span>` : `<div class="s-lock">${gateHTML("video", true)}</div>`}</div>`;
+    } else if (o.gallery?.length) {
+      media = `<div class="s-media gallery">${o.gallery.map((g) => imgTag(g, "")).join("")}</div>`;
+    } else {
+      media = `<figure class="s-media">${imgTag(o.image, o.caption || "", active)}${o.caption ? `<figcaption>${esc(o.caption)}</figcaption>` : ""}</figure>`;
+    }
+    const cuerpo = o.body
+      ? `<div class="s-body">${o.body}</div>`
+      : `<div class="s-source"><p>Todos los detalles, en la nota completa.</p><a class="btn btn-ghost" href="${esc(o.url)}" target="_blank" rel="noopener">${icon.ext}Leer la nota completa</a></div>`;
+    return `<div class="s-col tipo-${esc(tipo)}">
+      ${tipo === "opinion" ? "" : media}
+      <header class="s-head">
+        <div class="s-tags"><span class="s-tipo ${meta.cls}">${esc(meta.label)}</span>${o.section ? `<span class="s-sec">${esc(o.section)}</span>` : ""}</div>
+        <h1 class="s-title">${tipo === "entrevista" || tipo === "opinion" ? '<span class="s-quote" aria-hidden="true">“</span>' : ""}${esc(o.title)}</h1>
+        <div class="s-byline">${o.author ? `<span class="s-author">${tipo === "opinion" ? "Columna de " : "Por "}<b>${esc(o.author)}</b></span>` : ""}<time>${esc(fecha(o.date))}</time></div>
+      </header>
+      ${tipo === "opinion" ? media : ""}
+      ${tipo === "aliado" ? '<p class="s-disclaimer">Contenido elaborado con aliados comerciales de Canal 1.</p>' : ""}
+      ${libre || o.youtube
+        ? `${o.teaser ? `<p class="s-lead">${esc(o.teaser)}</p>` : ""}${o.youtube ? "" : cuerpo}`
+        : `<div class="s-locked"><p class="s-lead">${esc(o.teaser || "")}</p><div class="s-fade"></div>${gateHTML("leer")}</div>`}
+      ${window.Ads ? Ads.hueco("nota", { seccion: o.section, nota: o.id, evita: "seguro" }) : ""}
+      ${seguroCard(o)}
+      <div class="s-actions" data-acciones="${esc(o.id)}">
+        <button class="s-act" data-act="me-gusta" aria-label="Me gusta"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.9 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-n="meGusta"></span></button>
+        <button class="s-act" data-act="recircular" aria-label="Recircular"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span data-n="recirculada"></span></button>
+        <button class="s-act" data-act="guardar" aria-label="Guardar"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="s-act" data-share="${esc(notaUrl(o))}" data-title="${esc(o.title)}" aria-label="Compartir">${icon.share}</button>
+        <button class="s-act principal" data-act="opinar"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Opinar <span data-n="comentarios"></span></button>
+        <span class="s-via">${tamixMark}</span>
+      </div>
+      ${siguenos()}
+      <section class="s-conv" aria-label="Conversación en Tamix">
+        <form class="s-compose" data-compose="${esc(o.id)}" hidden>
+          <textarea maxlength="500" rows="3" placeholder="¿Qué opinas? Se publica en Tamix con enlace a la nota." aria-label="Tu opinión"></textarea>
+          <div><small><span data-left>500</span> caracteres</small><button class="btn btn-accent" type="submit">Publicar</button></div>
+        </form>
+        <div class="s-comments" data-comments="${esc(o.id)}"></div>
+      </section>
+      ${show ? `<a class="s-show" href="#/programa/${esc(show.slug)}" data-story-close>${imgTag(show.poster, "")}<span><small>Programa</small><b>${esc(show.name)}</b></span></a>` : ""}
+      ${next ? `<button class="s-next" data-story-go="1"><small>Siguiente</small><b>${esc(next.title)}</b>${icon.right}</button>` : `<button class="s-next" data-story-close><small>Fin</small><b>Volver a Canal 1 Play</b>${icon.right}</button>`}
+    </div>`;
+  }
+
+  function fillSlide(i, active) {
+    const el = track.children[i]; if (!el) return;
+    if (esAd(sList[i])) {
+      const sc = el.firstElementChild;
+      if (!sc.dataset.k) { sc.innerHTML = `<div class="s-ad">${Ads.hueco("historia")}<p class="s-ad-hint">Desliza para seguir con las noticias ›</p></div>`; sc.dataset.k = "ad"; }
+      if (active) Ads.ahora($(".ad", sc));
+      return;
+    }
+    const o = items.get(sList[i]); if (!o) return;
+    const sc = el.firstElementChild;
+    const key = (active ? "a" : "p") + (conAcceso() ? 1 : 0);
+    if (sc.dataset.k === key) return;
+    const top = sc.scrollTop;
+    sc.innerHTML = slideHTML(o, i, active);
+    sc.dataset.k = key;
+    sc.scrollTop = active ? top : 0;
+    window.Ads?.montar(sc);
+    if (active) cargarTamix(o, el);
+  }
+
+  async function cargarTamix(o, el) {
+    if (!T?.configurado()) return;
+    try {
+      const p = await T.pieza(o);
+      el.dataset.post = p.postId;
+      $$("[data-n]", el).forEach((n) => { const v = p.cifras?.[n.dataset.n]; n.textContent = v ? String(v) : ""; });
+      const tuyo = p.tuyo || {};
+      $('[data-act="me-gusta"]', el)?.classList.toggle("on", !!tuyo.meGusta);
+      $('[data-act="recircular"]', el)?.classList.toggle("on", !!tuyo.recirculada);
+      $('[data-act="guardar"]', el)?.classList.toggle("on", !!tuyo.guardada);
+      if (p.cifras?.comentarios) pintarComentarios(el, p.postId);
+    } catch { /* sin Tamix no se pintan cifras */ }
+  }
+  async function pintarComentarios(el, postId) {
+    const box = $("[data-comments]", el); if (!box) return;
+    try {
+      const list = await T.comentarios(postId, 20);
+      box.innerHTML = list.length ? `<h4>Conversación en Tamix</h4>` + list.map((c) => `<div class="s-comment"><b>${esc(c.author?.name || "Alguien en Tamix")}</b><time>${esc(timeAgo(c.createdAt))}</time><p>${esc(c.body || "")}</p></div>`).join("") : "";
+    } catch { /* */ }
+  }
+  async function accionTamix(btn) {
+    const el = btn.closest(".story-slide"); const o = items.get(el.dataset.id);
+    const act = btn.dataset.act;
+    if (!T?.conectado()) return pedirTamix("accion");
+    if (act === "opinar") { const f = $("[data-compose]", el); f.hidden = !f.hidden; if (!f.hidden) $("textarea", f).focus(); return; }
+    btn.disabled = true;
+    try {
+      await T.accion(o, act);
+      btn.classList.toggle("on");
+      toast({ "me-gusta": "Te gusta en Tamix", recircular: "Recirculada en tu muro de Tamix", guardar: "Guardada en Tamix" }[act] || "Hecho");
+    } catch (e) { toast(e.status === 401 ? "Vuelve a entrar con Tamix" : e.message); }
+    btn.disabled = false;
+  }
+  async function publicarOpinion(form) {
+    const el = form.closest(".story-slide"); const o = items.get(el.dataset.id);
+    const txt = $("textarea", form).value.trim(); if (!txt) return;
+    try {
+      await T.accion(o, "opinar", { comentario: txt });
+      $("textarea", form).value = ""; form.hidden = true; toast("Tu opinión está en Tamix");
+      if (el.dataset.post) pintarComentarios(el, el.dataset.post);
+    } catch (e) { toast(e.message); }
+  }
+
+  function renderBars() {
+    const n = sList.length;
+    bars.innerHTML = n <= 40 ? sList.map((x, i) => `<i class="${i < sIdx ? "done" : i === sIdx ? "on" : ""}${esAd(x) ? " ad" : ""}"></i>`).join("") : `<i class="on" style="flex:none;width:${((sIdx + 1) / n) * 100}%"></i>`;
+    counter.textContent = `${sIdx + 1} / ${n}`;
+    $("#storyPrev").disabled = sIdx === 0;
+    $("#storyNext").disabled = sIdx === n - 1;
+  }
+  function activate(i) {
+    i = Math.max(0, Math.min(sList.length - 1, i));
+    const prev = sIdx; sIdx = i;
+    const id = sList[i];
+    if (esAd(id)) { [i - 1, i, i + 1].forEach((k) => fillSlide(k, k === i)); if (prev !== i && track.children[prev]) fillSlide(prev, false); renderBars(); return; }
+    pushHistory(id);
+    [i - 1, i, i + 1].forEach((k) => fillSlide(k, k === i));
+    if (prev !== i && track.children[prev]) fillSlide(prev, false); // apaga el video de la anterior
+    renderBars();
+    window.history.replaceState({ story: true }, "", "/nota/" + encodeURIComponent(id));
+    const o = items.get(id); document.title = `${o.title} · Canal 1 Play`;
+  }
+  function goTo(i, smooth = true) {
+    i = Math.max(0, Math.min(sList.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+    if (!smooth) activate(i);
+  }
+  const esAd = (x) => typeof x === "string" && x.startsWith("ad:");
+  function openStory(id, list) {
+    if (!items.has(id)) return;
+    const base = (list && list.length ? list : [id]).filter((x) => items.has(x));
+    if (!base.includes(id)) base.unshift(id);
+    const N = window.Ads?.cadaNotas || 4;
+    sList = [];
+    base.forEach((x, k) => { sList.push(x); if (window.Ads && (k + 1) % N === 0 && k < base.length - 1) sList.push("ad:" + k); });
+    sReturn = location.pathname.startsWith("/nota/") ? "/" + location.hash : location.pathname + location.search + location.hash;
+    lastFocus = document.activeElement;
+    track.innerHTML = sList.map((x, i) => esAd(x) ? `<article class="story-slide is-ad" data-i="${i}" aria-roledescription="publicidad" aria-label="Publicidad"><div class="story-scroll" tabindex="-1"></div></article>` : slideShell(items.get(x), i)).join("");
+    story.hidden = false;
+    document.body.style.overflow = "hidden";
+    sIdx = -1;
+    requestAnimationFrame(() => { goTo(sList.indexOf(id), false); $("#storyNext").focus(); });
+    if (!store.get("hintSwipe", false)) { story.classList.add("hint"); store.set("hintSwipe", true); setTimeout(() => story.classList.remove("hint"), 3200); }
+  }
+  function closeStory() {
+    if (story.hidden) return;
+    story.hidden = true; track.innerHTML = "";
+    document.body.style.overflow = "";
+    window.history.replaceState(null, "", sReturn.startsWith("/nota/") ? "/" : sReturn || "/");
+    route(true);
+    lastFocus?.focus?.();
+  }
+  track.addEventListener("scroll", () => {
+    clearTimeout(sScrollT);
+    sScrollT = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== sIdx) activate(i); }, 90);
+  }, { passive: true });
+  window.addEventListener("resize", () => { if (!story.hidden) goTo(sIdx, false); });
+  T?.alCambiar(() => { renderCuenta(); if (!story.hidden) [sIdx - 1, sIdx, sIdx + 1].forEach((k) => fillSlide(k, k === sIdx)); });
+
+  /* Colección: las tarjetas hermanas del mismo riel o cuadrícula. */
+  function coleccionDe(el) {
+    const box = el.closest(".rail, .grid, .lead, .search-results, .s-col");
+    if (box?.classList.contains("lead") || box?.closest(".page")?.querySelector("#filterGrid")) {
+      return $$(".page [data-open]").filter((c) => !c.closest("[hidden]")).map((c) => c.dataset.open).filter((v, i, a) => a.indexOf(v) === i);
+    }
+    return box ? $$("[data-open]", box).map((c) => c.dataset.open).filter((v, i, a) => a.indexOf(v) === i) : [el.dataset.open];
+  }
+  function openItem(id, list) { if (!modal.hidden) closeModal(); openStory(id, list); }
 
   /* ---------- Búsqueda ---------- */
   const search = $("#search"), sInput = $("#searchInput"), sResults = $("#searchResults");
@@ -524,11 +775,19 @@
 
   /* ---------- Eventos globales ---------- */
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-open],[data-follow],[data-rail],[data-filter],[data-share],[data-close],[data-close-search],[data-q],#jumpNow,.search a");
+    const t = e.target.closest("[data-open],[data-tamix-entrar],[data-cuenta],[data-act],[data-story-go],[data-story-close],#storyPrev,#storyNext,#storyClose,.s-play,[data-follow],[data-rail],[data-filter],[data-share],[data-close],[data-close-search],[data-q],#jumpNow,.search a");
     if (!t) return;
     if (t.matches("[data-close-search]")) return closeSearch();
     if (t.closest(".search") && t.matches("a")) { closeSearch(); return; }
-    if (t.dataset.open) { e.preventDefault(); if (!search.hidden) closeSearch(); return openItem(t.dataset.open); }
+    if ("tamixEntrar" in t.dataset) return entrarConTamix();
+    if ("cuenta" in t.dataset) { const s2 = T?.sesion(); openModal(`<div class="modal-text"><div class="gate">${tamixMark}<h3>${esc(s2?.lector?.nombre || "Tu cuenta")}</h3><p>${s2?.lector?.alias ? "@" + esc(s2.lector.alias) : ""}</p><a class="btn btn-ghost" href="${esc(CFG.tamix.app)}" target="_blank" rel="noopener">${icon.ext}Abrir Tamix</a><button class="linkish" data-salir>Salir de Tamix en Canal 1</button></div></div>`); return; }
+    if (t.dataset.act) return accionTamix(t);
+    if (t.id === "storyPrev") return goTo(sIdx - 1);
+    if (t.id === "storyNext" || t.dataset.storyGo) return goTo(sIdx + 1);
+    if (t.id === "storyClose") return closeStory();
+    if ("storyClose" in t.dataset) { if (t.tagName === "A") { e.preventDefault(); const h = t.getAttribute("href"); story.hidden = true; track.innerHTML = ""; document.body.style.overflow = ""; window.history.replaceState(null, "", "/" + h); route(); } else closeStory(); return; }
+    if (t.classList.contains("s-play")) { if (!videoLibre()) return pedirTamix("video"); const sc = t.closest(".story-scroll"); delete sc.dataset.k; fillSlide(sIdx, true); return; }
+    if (t.dataset.open) { e.preventDefault(); const list = coleccionDe(t); if (!search.hidden) closeSearch(); return openItem(t.dataset.open, list); }
     if (t.dataset.follow) return toggleList(t.dataset.follow);
     if (t.dataset.share) return share(t.dataset.share, t.dataset.title);
     if (t.dataset.q) { sInput.value = t.dataset.q; renderSearch(t.dataset.q); return; }
@@ -547,7 +806,11 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { if (!search.hidden) closeSearch(); else closeModal(); return; }
+    if (e.key === "Escape") { if (!search.hidden) closeSearch(); else if (!modal.hidden) closeModal(); else closeStory(); return; }
+    if (!story.hidden && modal.hidden && !/input|textarea/i.test(document.activeElement?.tagName)) {
+      if (e.key === "ArrowRight") { e.preventDefault(); return goTo(sIdx + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); return goTo(sIdx - 1); }
+    }
     const typing = /input|textarea|select/i.test(document.activeElement?.tagName);
     if (!typing && (e.key === "/" || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); openSearch(); }
     if (e.key === "Tab" && !modal.hidden) {
@@ -561,7 +824,10 @@
   const topbar = $("#topbar");
   function onScroll() { topbar.classList.toggle("solid", window.scrollY > 40 || !$(".page.flush")); }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("hashchange", () => { closeModal(); closeSearch(); route(); });
+  window.addEventListener("hashchange", () => { closeModal(); closeSearch(); if (!story.hidden) { story.hidden = true; track.innerHTML = ""; document.body.style.overflow = ""; } route(); });
+  document.addEventListener("submit", (e) => { const f = e.target.closest("[data-compose]"); if (f) { e.preventDefault(); publicarOpinion(f); } });
+  document.addEventListener("input", (e) => { const f = e.target.closest("[data-compose]"); if (f) $("[data-left]", f).textContent = 500 - e.target.value.length; });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-salir]")) { T?.salir(); closeModal(); toast("Saliste de Tamix en Canal 1"); } });
 
   /* Refresca el "al aire" cada minuto */
   setInterval(() => {
@@ -573,5 +839,12 @@
   const upd = new Date(D.generatedAt);
   $("#updatedAt").textContent = `Contenido actualizado: ${upd.toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })}`;
 
-  route();
+  renderCuenta();
+  (async () => {
+    const r = await T?.completarVuelta();
+    if (r?.error) toast(r.error); else if (r?.ok) toast(`Hola, ${r.lector?.nombre || r.lector?.alias || "bienvenido"}: ya estás en Tamix`);
+    const m = location.pathname.match(/^\/nota\/([^/]+)/);
+    route();
+    if (m) { const id = decodeURIComponent(m[1]); const sec = items.get(id); const list = sec ? [...items.values()].filter((x) => x.section === sec.section && !x.youtube).map((x) => x.id) : []; openStory(id, list); }
+  })();
 })();

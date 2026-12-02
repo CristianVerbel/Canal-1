@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Descarga el contenido público de canal1.com.co y genera data/content.js.
+"""Sincroniza el contenido de Canal 1 y genera data/content.js.
 
-Solo guarda metadatos: títulos, entradillas cortas, imágenes (enlazadas, no
-descargadas), enlaces al artículo original, horarios y IDs de video de YouTube.
-El cuerpo de los artículos no se copia: cada tarjeta enlaza a canal1.com.co.
+Notas por sección y tipología, programas, videos, parrilla del día e indicadores.
 
-Uso:  python3 scripts/fetch_canal1.py
+Uso:  python3 scripts/sincronizar_contenido.py
 """
 import html
 import json
@@ -17,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = "https://canal1.com.co"
-UA = "Mozilla/5.0 (compatible; Canal1PlayBuilder/1.0)"
+UA = "Mozilla/5.0 (compatible; Canal1Play/1.0)"
 OUT = Path(__file__).resolve().parent.parent / "data" / "content.js"
 MAX_TEASER = 220
 SECTIONS = [
@@ -75,7 +73,28 @@ def dm_id(src):
     return m.group(1) if m else None
 
 
-def post(o):
+def tipologia(o, hint=None):
+    """Tipo de nota para el visor: decide plantilla y etiqueta."""
+    title = (o.get("title") or "").strip()
+    pre = (o.get("pretitle") or "").lower()
+    if hint in ("opinion", "aliado", "especial"):
+        return hint
+    if o.get("liveNews"):
+        return "en-desarrollo"
+    if title.lower().startswith("exclusiva") or "exclusiva" in pre:
+        return "exclusiva"
+    if (o.get("video") or {}).get("src") or o.get("format") == "video":
+        return "video"
+    if o.get("gallery"):
+        return "galeria"
+    if title[:1] in "“\"«":
+        return "entrevista"
+    if not o.get("format"):
+        return "especial"
+    return "nota"
+
+
+def post(o, hint=None):
     if not isinstance(o, dict) or not o.get("title"):
         return None
     v = (o.get("video") or {}).get("src") or ""
@@ -92,6 +111,10 @@ def post(o):
         "date": o.get("date"),
         "youtube": yt_id(v),
         "dailymotion": dm_id(v),
+        "tipo": tipologia(o, hint),
+        "author": ((o.get("author") or {}).get("name") or None),
+        "caption": clean(((o.get("image") or {}).get("caption") or ""), 140) or None,
+        "gallery": [g.get("src") for g in (o.get("gallery") or []) if isinstance(g, dict) and g.get("src")][:20] or None,
     }
 
 
@@ -110,11 +133,11 @@ def video(o):
     }
 
 
-def plist(items):
+def plist(items, hint=None):
     out, seen = [], set()
     for o in items or []:
         o = o.get("post", o) if isinstance(o, dict) else o
-        p = post(o)
+        p = post(o, hint)
         if p and p["id"] not in seen:
             seen.add(p["id"])
             out.append(p)
@@ -204,10 +227,10 @@ def main():
         "latest": plist(home.get("posts")),
         "news": plist(home.get("news")),
         "regiones": plist(home.get("regiones")),
-        "personajes": plist(home.get("personajes")),
-        "opinion": plist(home.get("franjaOpinion")),
-        "especiales": plist((extra.get("opening_special") or {}).get("posts_list")),
-        "aliados": plist(extra.get("aliados1")),
+        "personajes": plist(home.get("personajes"), "opinion"),
+        "opinion": plist(home.get("franjaOpinion"), "opinion"),
+        "especiales": plist((extra.get("opening_special") or {}).get("posts_list"), "especial"),
+        "aliados": plist(extra.get("aliados1"), "aliado"),
         "rows": {
             "noticentro-1": plist(home.get("noticentro1")),
             "lo-se-todo-colombia": plist(home.get("losetodo")),
@@ -224,7 +247,7 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
-        "/* Generado por scripts/fetch_canal1.py — no editar a mano. Fuente: canal1.com.co */\n"
+        "/* Canal 1 Play · contenido · scripts/sincronizar_contenido.py */\n"
         "window.CANAL1_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
         encoding="utf-8",
     )
