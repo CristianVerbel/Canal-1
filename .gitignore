@@ -1,2 +1,5 @@
 __pycache__/
 .DS_Store
+salida/
+*.mp4
+!video/assets/**/*.mp4
