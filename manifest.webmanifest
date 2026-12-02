@@ -1,0 +1,10 @@
+{
+  "name": "Canal 1 Play",
+  "short_name": "Canal 1 Play",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "lang": "es-CO",
+  "icons": [{ "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
