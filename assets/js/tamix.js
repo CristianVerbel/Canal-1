@@ -1,9 +1,10 @@
 /* Cliente de Tamix para Canal 1 Play.
  *
- * Usa el acceso de medios aliados de Tamix (docs/integracion-medios.md §3):
+ * Acceso de medios aliados de Tamix:
  *   1. Entrar:  GET  {api}/acceso/autorizar?clave=&vuelta=&state=   (pantalla de Tamix)
- *   2. Vuelta:  {vuelta}?codigo=…&state=…  →  POST canjeUrl {codigo}  →  { lector, vale, valeHasta }
- *   3. Botones: POST {api}/incrustado/pieza | /incrustado/accion  con x-tamix-llave + x-tamix-vale
+ *   2. Vuelta:  {vuelta}?codigo=…&state=…  →  POST {servidor}/canje {codigo}  →  { lector, vale, valeHasta }
+ *   3. Botones: POST {servidor}/pieza | /accion, GET {servidor}/comentarios — el servidor de Canal 1
+ *      (api/tamix-canje) habla con Tamix en nombre del sitio; el vale viaja en x-tamix-vale.
  * El vale sólo sirve para las acciones de este medio: no es la sesión de Tamix del lector.
  */
 (() => {
@@ -19,7 +20,8 @@
   const emit = () => listeners.forEach((fn) => { try { fn(Tamix.sesion()); } catch { /* */ } });
 
   const Tamix = {
-    configurado: () => !!(C.llave && C.canjeUrl),
+    configurado: () => !!(C.llave && C.servidor),
+    base: () => String(C.servidor || "").replace(/\/+$/, ""),
     vuelta: () => location.origin + "/tamix/vuelta",
 
     sesion() {
@@ -58,7 +60,7 @@
       const ir = (u) => history.replaceState(null, "", new URL(u, location.origin).pathname === "/tamix/vuelta" ? "/" : u);
       if (!codigo || !esperado || state !== esperado) { ir(volver); return { error: "La vuelta de Tamix no es válida. Vuelve a intentarlo." }; }
       try {
-        const r = await fetch(C.canjeUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo }) });
+        const r = await fetch(Tamix.base() + "/canje", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo }) });
         const d = await r.json();
         if (!r.ok || !d.vale) throw new Error(d.error || "No se pudo entrar");
         ls.set(K.vale, d.vale);
@@ -70,9 +72,9 @@
     },
 
     async pedir(ruta, cuerpo) {
-      const h = { "content-type": "application/json", "x-tamix-llave": C.llave };
+      const h = { "content-type": "application/json" };
       const s = Tamix.sesion(); if (s) h["x-tamix-vale"] = s.vale;
-      const r = await fetch(C.api + ruta, { method: "POST", headers: h, body: JSON.stringify(cuerpo) });
+      const r = await fetch(Tamix.base() + ruta, { method: "POST", headers: h, body: JSON.stringify(cuerpo) });
       const d = await r.json().catch(() => ({}));
       if (r.status === 401) { Tamix.salir(); }
       if (!r.ok) throw Object.assign(new Error(d.error || "No se pudo"), { status: r.status });
@@ -82,10 +84,11 @@
     ficha(n) {
       return { url: location.origin + "/nota/" + encodeURIComponent(n.id), titulo: n.title, resumen: n.teaser || "", portadaUrl: n.image || "", autor: n.author || "", publicadoEn: n.date ? new Date(/Z|[+-]\d\d:?\d\d$/.test(n.date) ? n.date : n.date + "-05:00").toISOString() : "" };
     },
-    pieza(n) { return Tamix.pedir("/incrustado/pieza", Tamix.ficha(n)); },
-    accion(n, accion, extra = {}) { return Tamix.pedir("/incrustado/accion", { ...Tamix.ficha(n), accion, ...extra }); },
+    pieza(n) { return Tamix.pedir("/pieza", Tamix.ficha(n)); },
+    accion(n, accion, extra = {}) { return Tamix.pedir("/accion", { ...Tamix.ficha(n), accion, ...extra }); },
+    enTamix(slug) { return slug ? `${C.app || "https://tamix.app"}/post/${encodeURIComponent(slug)}` : ""; },
     async comentarios(postId, limit = 20) {
-      const r = await fetch(`${C.api}/posts/${encodeURIComponent(postId)}/comments?limit=${limit}`);
+      const r = await fetch(`${Tamix.base()}/comentarios?postId=${encodeURIComponent(postId)}&limit=${limit}`);
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "No se pudo");
       return Array.isArray(d.items) ? d.items : [];
