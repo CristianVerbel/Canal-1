@@ -1,0 +1,31 @@
+name: Actualizar contenido y publicar en Amplify
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"   # cada hora: trae lo último de canal1.com.co
+  workflow_dispatch:
+
+concurrency:
+  group: amplify-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AMPLIFY_APP_ID: d1ak6eo49nx6qu
+      AMPLIFY_BRANCH: main
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Traer contenido real de canal1.com.co
+        run: python3 scripts/fetch_canal1.py
+      - name: Publicar en AWS Amplify
+        run: bash scripts/deploy_amplify.sh

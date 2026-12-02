@@ -24,6 +24,17 @@ python3 scripts/fetch_canal1.py
 
 Genera `data/content.js` a partir de los datos públicos de canal1.com.co. Solo guarda metadatos (títulos, entradillas, URLs de imágenes, horarios, IDs de video); el cuerpo de las notas no se copia y cada tarjeta enlaza al original. Puede programarse (cron / GitHub Actions) para mantener el sitio al día.
 
+## Publicación (AWS Amplify)
+
+Sitio publicado en **https://main.d1ak6eo49nx6qu.amplifyapp.com** (app `canal1-play`, región `us-east-1`).
+
+- `scripts/deploy_amplify.sh` empaqueta solo los archivos web y los sube a Amplify.
+- `.github/workflows/deploy-amplify.yml` vuelve a traer el contenido de canal1.com.co y publica **cada hora** y en cada push a `main`. Necesita los secretos `AWS_ACCESS_KEY_ID` y `AWS_SECRET_ACCESS_KEY` en el repositorio.
+
+```bash
+AMPLIFY_APP_ID=d1ak6eo49nx6qu bash scripts/deploy_amplify.sh
+```
+
 ## Ejecutar en local
 
 ```bash

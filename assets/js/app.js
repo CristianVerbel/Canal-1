@@ -57,6 +57,9 @@
   ["featured", "latest", "news", "regiones", "personajes", "opinion", "especiales", "aliados"].forEach((k) => reg(D[k], "news"));
   Object.values(D.rows).forEach((r) => reg(r, "news"));
   D.shows.forEach((s) => { reg(s.latest, "news"); reg(s.chapters, "video"); });
+  D.sections = D.sections || [];
+  D.sections.forEach((sec) => { sec.posts.forEach((p) => { p.section = p.section || sec.name; }); reg(sec.posts, "news"); });
+  const secBy = (slug) => D.sections.find((x) => x.slug === slug)?.posts || [];
 
   /* ---------- Hora de Bogotá y parrilla ---------- */
   const bogotaNow = () => {
@@ -206,6 +209,12 @@
       ${row("Sin Carreta", cards(D.rows["sin-carreta"], { showSection: false }), { more: "#/programa/sin-carreta" })}
       ${row("Resúmenes de noticias", cards(D.resumen, { showSection: false }), { more: "#/videos" })}
       ${row("Trending", cards(D.rows.trending, { showSection: false }), { more: "#/programa/trending" })}
+      ${row("Política", cards(secBy("politica"), { showSection: false }), { more: "#/noticias/Política" })}
+      ${row("Economía", cards(secBy("economia")), { more: "#/noticias/Economía" })}
+      ${row("Deportes", cards(secBy("deportes")), { more: "#/noticias/Deportes" })}
+      ${row("Mundo", cards(secBy("internacional"), { showSection: false }), { more: "#/noticias/Mundo" })}
+      ${row("Bogotá", cards(secBy("bogota"), { showSection: false }), { more: "#/noticias/Bogotá" })}
+      ${row("Entretenimiento", cards(secBy("entretenimiento")), { more: "#/noticias/Entretenimiento" })}
       ${row("Regiones", cards(D.regiones))}
       ${row("Personajes y opinión", cards([...D.personajes, ...D.opinion]))}
       ${row("Aliados 1", cards(D.aliados))}
@@ -290,10 +299,12 @@
     </div>`;
   };
 
-  views.noticias = () => {
-    const all = [...new Map([...D.featured, ...D.latest, ...D.news, ...D.regiones, ...Object.values(D.rows).flat(), ...D.personajes, ...D.opinion].map((p) => [p.id, p])).values()]
+  views.noticias = (pre) => {
+    const all = [...new Map([...D.featured, ...D.latest, ...D.news, ...D.sections.flatMap((x) => x.posts), ...D.regiones, ...Object.values(D.rows).flat(), ...D.personajes, ...D.opinion].map((p) => [p.id, p])).values()]
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    const secs = [...new Set(all.map((p) => p.section).filter(Boolean))].slice(0, 10);
+    const counts = {}; all.forEach((p) => { if (p.section) counts[p.section] = (counts[p.section] || 0) + 1; });
+    const secs = [...new Set([...D.sections.map((x) => x.name), ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])])].filter((x) => counts[x]).slice(0, 14);
+    setTimeout(() => { if (pre) $(`.filters [data-filter="${CSS.escape(pre)}"]`)?.click(); });
     const [first, ...rest] = all;
     return `<div class="page">
       <div class="page-head"><h1>Noticias</h1><p>Lo último de Canal 1 Noticias. Abre cualquier nota para ver el resumen y leerla completa en canal1.com.co.</p></div>

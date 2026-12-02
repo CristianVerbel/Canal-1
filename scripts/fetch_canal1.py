@@ -20,6 +20,15 @@ BASE = "https://canal1.com.co"
 UA = "Mozilla/5.0 (compatible; Canal1PlayBuilder/1.0)"
 OUT = Path(__file__).resolve().parent.parent / "data" / "content.js"
 MAX_TEASER = 220
+SECTIONS = [
+    ("/noticias/politica/", "Política"),
+    ("/noticias/nacional/", "Nacional"),
+    ("/noticias/economia/", "Economía"),
+    ("/noticias/bogota/", "Bogotá"),
+    ("/noticias/internacional/", "Mundo"),
+    ("/deportes/", "Deportes"),
+    ("/entretenimiento/", "Entretenimiento"),
+]
 
 
 def get(path):
@@ -160,6 +169,17 @@ def main():
     print("Videos…")
     vids = next_data(get("/videos/"))
 
+    print("Secciones…")
+    sections = []
+    for path, name in SECTIONS:
+        pp = next_data(get(path))
+        sec = pp.get("section") or {}
+        posts = plist(sec.get("posts") or pp.get("posts"))
+        if posts:
+            sections.append({"slug": path.strip("/").split("/")[-1], "name": name, "url": BASE + path, "posts": posts})
+            print(f"  · {name}: {len(posts)}")
+        time.sleep(0.3)
+
     schedule = []
     for s in home.get("schedule") or []:
         fi = s.get("featured_image") or {}
@@ -199,6 +219,7 @@ def main():
         "markets": [{"name": m.get("name"), "value": m.get("value"), "trend": m.get("upDownClass")} for m in home.get("markets") or []],
         "schedule": schedule,
         "shows": shows,
+        "sections": sections,
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
