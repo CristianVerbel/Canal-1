@@ -10,8 +10,8 @@ window.SITE_CONFIG = {
   tamix: {
     api: "https://api.tamix.app",
     app: "https://tamix.app",
-    llave: "",
-    canjeUrl: "",
+    llave: "tmx_690b03ee0f8aa47732e52ce115eab4ea",
+    canjeUrl: "https://xqxh4ufkgk2ufib6dvvm5uhxqm0rxzhs.lambda-url.us-east-1.on.aws/",
   },
   seguros: {
     url: "https://proteccion.canal1.com.co",
